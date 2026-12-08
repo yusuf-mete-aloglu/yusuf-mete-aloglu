@@ -1,28 +1,18 @@
+<div align="center">
+
 # Merhaba 👋
+
+Türkçe arayüzlü web ve masaüstü uygulamaları geliştiriyorum.
+
+</div>
 
 ## Öne çıkan projeler
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/leonimos11/kutuphanem-demo">Kütüphanem</a></h3>
-<p>Türkçe kişisel kütüphane uygulaması; kitap baskılarını, fiziksel kopyaları, rafları ve ödünç kayıtlarını ayrı yönetir.</p>
-<p><a href="https://leonimos11.github.io/kutuphanem-demo/">Tarayıcı demosu</a></p>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/leonimos11/yerel-donusturucu">Yerel Dönüştürücü</a></h3>
-<p>PNG, JPEG, WebP ve HEIC görsellerini cihazda dönüştüren, web ve masaüstünde çalışan Türkçe uygulama.</p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/leonimos11/karga-iha">Karga İHA</a></h3>
-<p>İHA öğrenci takımı için tanıtım sitesi; takımın çalışma alanlarını, projelerini ve etkinliklerini gösterir.</p>
-<p><a href="https://leonimos11.github.io/karga-iha/">Takım sitesini aç</a></p>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/leonimos11/video-indirmece">Video İndirmece</a></h3>
-<p>Doğrudan HTTPS video, ses ve görsel bağlantılarını kontrol edip indiren Türkçe React/TypeScript uygulaması; webde ve Windows/macOS masaüstünde çalışır.</p>
-</td>
-</tr>
-</table>
+- **[Kütüphanem](https://github.com/leonimos11/kutuphanem-demo)** — Kitapları, rafları ve ödünç kayıtlarını yönetmek için kişisel kütüphane. · [Demo](https://leonimos11.github.io/kutuphanem-demo/)
+- **[Yerel Dönüştürücü](https://github.com/leonimos11/yerel-donusturucu)** — Görselleri cihazda dönüştüren web ve masaüstü uygulaması.
+- **[Karga İHA](https://github.com/leonimos11/karga-iha)** — İHA takımının çalışmalarını tanıtan site. · [Site](https://leonimos11.github.io/karga-iha/)
+- **[Video İndirmece](https://github.com/leonimos11/video-indirmece)** — Doğrudan medya bağlantıları için web ve masaüstü uygulaması.
+
+## Teknolojiler
+
+`React` · `TypeScript` · `Python` · `Rust`
