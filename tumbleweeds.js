@@ -12,8 +12,10 @@ const perches = [
   { x: 1145, y: 405, size: 0.76, facing: 1 },
   { x: 1082, y: 478, size: 0.58, facing: -1 },
 ];
-let perchElapsed;
-let perchFlight;
+const perchFlights = new Map();
+const perchFlightDuration = 2.2;
+let perchFlightIn;
+let hoveredPerch = -1;
 let perchScale;
 let perchOffsetX;
 let perchOffsetY;
@@ -149,17 +151,21 @@ function resize() {
 }
 
 function drawPerchedBirds(step) {
-  perchElapsed += step;
-  if (perchElapsed >= perchFlight.wait + 2.2) {
-    perchElapsed = 0;
-    perchFlight = { index: Math.floor(random(0, perches.length)), wait: random(7, 14) };
+  perchFlightIn -= step;
+  if (perchFlightIn <= 0) {
+    const index = Math.floor(random(0, perches.length));
+    if (!perchFlights.has(index)) perchFlights.set(index, 0);
+    perchFlightIn = random(7, 14);
   }
 
   for (const [index, bird] of perches.entries()) {
+    const elapsed = perchFlights.get(index);
+    const progress = elapsed === undefined ? 0 : Math.min(1, (elapsed + step) / perchFlightDuration);
+    if (progress === 1) perchFlights.delete(index);
+    else if (elapsed !== undefined) perchFlights.set(index, elapsed + step);
     let x = perchOffsetX + bird.x * perchScale;
     let y = perchOffsetY + bird.y * perchScale;
     if (x < -25 || x > width + 25 || y < 0 || y > height) continue;
-    const progress = index === perchFlight.index ? Math.max(0, (perchElapsed - perchFlight.wait) / 2.2) : 0;
     const lift = Math.sin(Math.PI * progress);
     x += Math.sin(progress * Math.PI * 2) * 31 * perchScale;
     y -= lift * 41 * perchScale;
@@ -170,7 +176,7 @@ function drawPerchedBirds(step) {
     context.fillStyle = "#403127";
     context.strokeStyle = "#403127";
     context.lineWidth = 1.35;
-    if (progress === 0) {
+    if (progress === 0 || progress === 1) {
       context.beginPath();
       context.moveTo(-2, -4);
       context.lineTo(-2, 0);
@@ -341,6 +347,7 @@ function tick(time) {
 function forgetPointer() {
   pointer.x = Infinity;
   pointer.y = Infinity;
+  hoveredPerch = -1;
 }
 
 function updatePointer(event) {
@@ -349,9 +356,22 @@ function updatePointer(event) {
   pointer.y = event.clientY - bounds.top;
 }
 
+function perchAtPointer() {
+  return perches.findIndex(bird => {
+    const x = perchOffsetX + bird.x * perchScale;
+    const y = perchOffsetY + (bird.y - 7 * bird.size) * perchScale;
+    return Math.hypot(pointer.x - x, pointer.y - y) <= Math.max(13, 14 * bird.size * perchScale);
+  });
+}
+
 document.addEventListener("pointermove", event => {
   if (event.pointerType === "mouse" && !event.target.closest(".links")) {
     updatePointer(event);
+    const index = perchAtPointer();
+    if (!reducedMotion.matches && index >= 0 && index !== hoveredPerch && !perchFlights.has(index)) {
+      perchFlights.set(index, 0);
+    }
+    hoveredPerch = index;
   } else {
     forgetPointer();
   }
@@ -362,6 +382,12 @@ window.addEventListener("blur", forgetPointer);
 document.addEventListener("click", event => {
   if (reducedMotion.matches || event.detail === 0 || event.target.closest(".links")) return;
   updatePointer(event);
+  const perch = perchAtPointer();
+  if (perch >= 0) {
+    if (!perchFlights.has(perch)) perchFlights.set(perch, 0);
+    forgetPointer();
+    return;
+  }
   if (birdPosition && Math.hypot(pointer.x - birdPosition.x, pointer.y - birdPosition.y) <= 19) {
     fallenBird = { ...birdPosition, elapsed: 0 };
     birdPosition = undefined;
@@ -397,8 +423,8 @@ document.addEventListener("click", event => {
 
 function syncMotion() {
   cancelAnimationFrame(frame);
-  perchElapsed = 0;
-  perchFlight = { index: 0, wait: 6 };
+  perchFlights.clear();
+  perchFlightIn = 6;
   resize();
   weeds.length = 0;
   fragments.length = 0;
