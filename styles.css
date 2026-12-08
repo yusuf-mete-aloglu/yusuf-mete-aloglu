@@ -74,6 +74,8 @@ body { margin: 0; }
 }
 
 .links {
+  --glass-ring-inner: rgb(255 228 197 / 17%);
+  --glass-ring-edge: rgb(255 231 208 / 30%);
   position: relative;
   width: min(100%, 476px);
   text-align: center;
@@ -99,8 +101,8 @@ body { margin: 0; }
   border: 3px solid rgb(255 232 204 / 60%);
   border-radius: 50%;
   box-shadow:
-    0 0 0 4px rgb(255 228 197 / 17%),
-    0 0 0 5px rgb(255 231 208 / 30%),
+    0 0 0 4px var(--glass-ring-inner),
+    0 0 0 5px var(--glass-ring-edge),
     0 6px 20px rgb(32 17 10 / 45%);
 }
 
@@ -153,6 +155,7 @@ body { margin: 0; }
 }
 
 .link {
+  --link-glass-ring: 0 0 0 2px var(--glass-ring-inner), 0 0 0 3px var(--glass-ring-edge);
   --glass-top: rgb(114 79 60 / 75%);
   --glass-bottom: rgb(48 31 25 / 88%);
   position: relative;
@@ -175,7 +178,8 @@ body { margin: 0; }
   text-decoration: none;
   overflow-wrap: anywhere;
   box-shadow:
-    inset 0 1px 2px rgb(255 236 211 / 20%),
+    var(--link-glass-ring),
+    inset 0 1px 3px rgb(255 240 218 / 43%),
     inset 0 -1px 2px rgb(39 21 15 / 28%),
     0 4px 15px rgb(32 17 10 / 19%);
 }
@@ -250,7 +254,8 @@ a.link::after {
 a.link:is(:hover, :focus-visible) {
   border-color: rgb(255 232 203 / 52%);
   box-shadow:
-    inset 0 1px 3px rgb(255 236 211 / 34%),
+    var(--link-glass-ring),
+    inset 0 1px 4px rgb(255 240 218 / 58%),
     inset 0 -1px 2px rgb(39 21 15 / 24%),
     0 6px 19px rgb(32 17 10 / 31%);
 }
