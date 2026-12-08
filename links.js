@@ -16,8 +16,7 @@ for (const [id, url] of Object.entries(linkUrls)) {
   let label = decodeURI(path) || address.hostname;
   if (id === "linkedin") label = label.replace(/-\d+$/, "");
   if (id === "instagram" && path) label = `@${label}`;
-  if (id === "cal") label = "Book a time";
-  link.querySelector(".link-detail").textContent = label;
+  if (id !== "cal") link.querySelector(".link-detail").textContent = label;
   link.href = address.href;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
