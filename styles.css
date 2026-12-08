@@ -258,18 +258,20 @@ a.link:is(:hover, :focus-visible) {
 @media (prefers-reduced-motion: no-preference) {
   .reveal-pending:not(:focus-within) { opacity: 0; }
 
+  .reveal-on-load { --bubble-duration: 780ms; }
+
   .reveal-on-load > li {
     transform-origin: calc(var(--icon-inset) + var(--icon-size) / 2 + 1px) center;
-    animation: bubble-drop 600ms cubic-bezier(.25, .7, .27, 1) var(--bubble-delay) backwards;
+    animation: bubble-drop var(--bubble-duration) cubic-bezier(.25, .7, .27, 1) var(--bubble-delay) backwards;
   }
 
   .reveal-on-load .link {
-    animation: bubble-open 600ms cubic-bezier(.23, .72, .32, 1) var(--bubble-delay) backwards;
+    animation: bubble-open var(--bubble-duration) cubic-bezier(.23, .72, .32, 1) var(--bubble-delay) backwards;
   }
 
   .reveal-on-load .link > :not(.link-icon),
   .reveal-on-load a.link::after {
-    animation: bubble-label 600ms ease-out var(--bubble-delay) backwards;
+    animation: bubble-label var(--bubble-duration) ease-out var(--bubble-delay) backwards;
   }
 
   a.link {
