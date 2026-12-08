@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="100%" src="assets/western-town-symbols.webp" alt="A Western town drawn with numbers. A vulture flies above the rooftops, and tumbleweeds roll along the road.">
+  <img width="100%" src="assets/western-town-silhouette.webp" alt="Two rows of Western storefronts and telegraph poles drawn in binary digits, with an open sky and a road between them.">
 </p>
 
 <h1 align="center">Yusuf Mete Aloğlu</h1>
