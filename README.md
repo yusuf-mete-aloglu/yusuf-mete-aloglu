@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="100%" src="assets/western-readme.gif" alt="Sayılar ve özel karakterlerle çizilmiş batı kasabası. Gökyüzünde bir akbaba, yolda yuvarlanan çalılar ve hafif toz izleri.">
+  <img width="100%" src="assets/western-readme.gif" alt="A Western town drawn with numbers and symbols. A vulture flies overhead, and tumbleweeds leave faint dust trails along the road.">
 </p>
 
 <h1 align="center">Yusuf Mete Aloğlu</h1>

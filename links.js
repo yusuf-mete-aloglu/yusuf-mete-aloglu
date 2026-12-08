@@ -1,4 +1,3 @@
-// Yer tutucuları kendi tam HTTPS adreslerinle değiştir.
 const linkUrls = {
   linkedin: "https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/",
   instagram: "https://www.instagram.com/yusuf.mt_/?hl=en",
@@ -17,7 +16,7 @@ for (const [id, url] of Object.entries(linkUrls)) {
   let label = decodeURI(path) || address.hostname;
   if (id === "linkedin") label = label.replace(/-\d+$/, "");
   if (id === "instagram" && path) label = `@${label}`;
-  if (id === "cal") label = "Randevu al";
+  if (id === "cal") label = "Book a time";
   link.querySelector(".link-detail").textContent = label;
   link.href = address.href;
   link.target = "_blank";
