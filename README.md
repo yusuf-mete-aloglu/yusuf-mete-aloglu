@@ -1,5 +1,5 @@
 <p align="center">
-  <img width="100%" src="assets/bodie.png" alt="A painting of Bodie with wooden storefronts along a dirt road.">
+  <img width="100%" src="assets/bodie-binary-motion.webp" alt="Bodie’s storefronts, road, vulture, and tumbleweeds drawn with binary digits.">
 </p>
 
 <p align="center">Bodie, California, USA</p>
