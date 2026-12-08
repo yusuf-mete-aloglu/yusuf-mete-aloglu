@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a1a13">
+  <title>Links - Yusuf Mete Aloğlu</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="links.js" defer></script>
+  <script src="tumbleweeds.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <canvas class="tumbleweeds" aria-hidden="true"></canvas>
+    <section class="links" aria-labelledby="page-title">
+      <header class="profile">
+        <div class="profile-photo">
+          <img src="assets/profile.jpg" alt="" width="1050" height="1400">
+        </div>
+        <h1 id="page-title">
+          <span class="profile-given-name">Yusuf Mete</span>
+          <span class="profile-surname">Aloğlu</span>
+        </h1>
+      </header>
+      <nav aria-label="Kişisel bağlantılar">
+        <ul class="link-list">
+          <li>
+            <button class="link" type="button" disabled>
+              <span class="link-icon" aria-hidden="true">✦</span>
+              <span>Yakında</span>
+              <span class="link-detail">Bağlantı eklenecek</span>
+            </button>
+          </li>
+          <li>
+            <button class="link" type="button" id="linkedin" disabled>
+              <span class="link-icon" aria-hidden="true">in</span>
+              <span>LinkedIn</span>
+              <span class="link-detail">LinkedIn profili</span>
+            </button>
+          </li>
+          <li>
+            <button class="link" type="button" id="instagram" disabled>
+              <span class="link-icon" aria-hidden="true"><span class="camera-icon"></span></span>
+              <span>Instagram</span>
+              <span class="link-detail">Instagram profili</span>
+            </button>
+          </li>
+          <li>
+            <a class="link" href="mailto:ymetealoglu@gmail.com">
+              <span class="link-icon" aria-hidden="true">✉</span>
+              <span>E-posta</span>
+              <span class="link-detail">ymetealoglu@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <button class="link" type="button" id="cal" disabled>
+              <span class="link-icon" aria-hidden="true"><span class="calendar-icon"></span></span>
+              <span>Cal.com</span>
+              <span class="link-detail">Randevu bağlantısı bekleniyor</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,349 @@
+@font-face {
+  font-family: Nunito;
+  src: url("assets/nunito-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Nunito;
+  src: url("assets/nunito-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url("assets/fraunces-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 450 750;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url("assets/fraunces-latin-ext.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 450 750;
+  font-display: swap;
+  unicode-range: U+011E-011F;
+}
+
+@font-face {
+  font-family: Fraunces;
+  src: url("assets/fraunces-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 450;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Nunito, system-ui, sans-serif;
+  color: #fff6e8;
+  background: #2a1a13;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px 20px;
+  background:
+    linear-gradient(180deg, rgb(31 19 15 / 16%), rgb(31 19 15 / 43%)),
+    url("assets/western-town.png") 50% 50% / cover no-repeat;
+}
+
+.tumbleweeds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.links {
+  position: relative;
+  width: min(100%, 476px);
+  text-align: center;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 22px);
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.profile-photo {
+  position: relative;
+  flex: none;
+  width: clamp(64px, 19vw, 92px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid #f1d6bd;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgb(32 17 10 / 55%);
+}
+
+.profile-photo img {
+  position: absolute;
+  /* Center the selfie on the face and keep the top of the hair visible. */
+  width: 159%;
+  height: auto;
+  left: -21%;
+  top: -83%;
+}
+
+.profile h1 {
+  margin: 0;
+  font: 450 clamp(1.45rem, 5.3vw, 2rem)/1.02 Fraunces, Georgia, serif;
+  text-shadow: 0 2px 14px #261810;
+}
+
+.profile-given-name {
+  display: block;
+  font-style: italic;
+}
+
+.profile-surname {
+  display: block;
+  font-size: clamp(2.2rem, 9vw, 3.3rem);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.link-list {
+  --link-gap: 10px;
+  position: relative;
+  display: grid;
+  gap: var(--link-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  --glass-top: rgb(114 79 60 / 75%);
+  --glass-bottom: rgb(48 31 25 / 88%);
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 68px;
+  padding: 9px 39px 9px 67px;
+  border: 1px solid rgb(255 233 206 / 28%);
+  border-radius: 100px;
+  background:
+    radial-gradient(ellipse at 25% 0%, rgb(255 225 191 / 12%), transparent 72%),
+    linear-gradient(160deg, var(--glass-top), var(--glass-bottom));
+  backdrop-filter: blur(12px) saturate(110%);
+  color: inherit;
+  font: 650 1.08rem/1.25 Nunito, system-ui, sans-serif;
+  letter-spacing: 0.018em;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  box-shadow:
+    inset 0 1px 2px rgb(255 236 211 / 20%),
+    inset 0 -1px 2px rgb(39 21 15 / 28%),
+    0 4px 15px rgb(32 17 10 / 19%);
+}
+
+.link:disabled {
+  --glass-top: rgb(83 59 46 / 76%);
+  --glass-bottom: rgb(51 34 26 / 83%);
+  color: #e2cdbb;
+  border-color: rgb(255 227 191 / 19%);
+}
+
+.link-icon {
+  position: absolute;
+  inset-inline-start: 7px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgb(255 234 209 / 19%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 32% 8%, rgb(255 231 203 / 30%), rgb(255 231 203 / 6%) 72%);
+  box-shadow: inset 0 1px 2px rgb(255 231 203 / 19%), 0 3px 8px rgb(41 24 16 / 20%);
+  color: #fff1db;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.camera-icon,
+.calendar-icon {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+}
+
+.camera-icon::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.camera-icon::after {
+  content: "";
+  position: absolute;
+  inset: 2px 2px auto auto;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.calendar-icon::before {
+  content: "";
+  display: block;
+  margin-top: 4px;
+  border-top: 1.5px solid currentColor;
+}
+
+a.link::after {
+  content: "↗" / "";
+  position: absolute;
+  inset-inline-end: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+a.link:is(:hover, :focus-visible) {
+  border-color: rgb(255 232 203 / 52%);
+  box-shadow:
+    inset 0 1px 3px rgb(255 236 211 / 34%),
+    inset 0 -1px 2px rgb(39 21 15 / 24%),
+    0 6px 19px rgb(32 17 10 / 31%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile {
+    animation: rise-in 660ms cubic-bezier(.17, .84, .29, 1) both;
+  }
+
+  .spread-on-load:not(:focus-within) > li {
+    border-radius: 100px;
+    animation: spread-card 880ms cubic-bezier(.3, .65, .25, 1) var(--spread-delay) backwards;
+  }
+
+  .spread-on-load:not(:focus-within) > li:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-inline-start: 50%;
+    bottom: calc(100% - 1px);
+    width: 9px;
+    height: calc(var(--link-gap) + 3px);
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgb(255 222 184 / 55%), transparent 72%);
+    box-shadow: 0 0 7px rgb(255 184 113 / 16%);
+    pointer-events: none;
+    opacity: 0;
+    animation: release-join 880ms linear var(--spread-delay) both;
+  }
+
+  a.link {
+    transition: transform 420ms cubic-bezier(.2, .65, .3, 1),
+      border-color 260ms ease, box-shadow 320ms ease;
+  }
+
+  a.link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgb(255 224 186 / 13%) 50%, transparent 68%)
+      left center / 240% 100% no-repeat;
+    transition: background-position 600ms cubic-bezier(.2, .7, .2, 1);
+  }
+
+  a.link:is(:hover, :focus-visible)::before { background-position: right center; }
+
+  a.link::after,
+  .link-icon { transition: transform 240ms ease-out; }
+
+  a.link:is(:hover, :focus-visible) { transform: translateY(-1px) scale(1.014); }
+
+  a.link:is(:hover, :focus-visible) .link-icon { transform: translateY(-1px) scale(1.04); }
+
+  a.link:is(:hover, :focus-visible)::after {
+    transform: translate(2px, calc(-50% - 2px));
+  }
+
+  a.link:active { transform: scale(.98); }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(.975);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes spread-card {
+    0%, 15% {
+      translate: 0 var(--stack-offset);
+      background-color: #432b20;
+    }
+    86% { translate: 0 1px; }
+    100% { translate: 0 0; }
+  }
+
+  @keyframes release-join {
+    0%, 42% { opacity: 0; transform: translateX(-50%) scale(.9, .5); }
+    63% { opacity: .85; transform: translateX(-50%) scale(.85, 1); }
+    82% { opacity: .55; transform: translateX(-50%) scale(.35, 1); }
+    95%, 100% { opacity: 0; transform: translateX(-50%) scale(0, .5); }
+  }
+}
+
+a.link:focus-visible {
+  outline: 3px solid #fff0d3;
+  outline-offset: 3px;
+}
+
+.link-detail {
+  color: rgb(255 236 217 / 81%);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .page { background-position: 42% center; }
+}
+
+@media (max-height: 460px) {
+  .page { padding-block: 14px; }
+  .profile { margin-bottom: 12px; }
+  .link-list { --link-gap: 6px; }
+  .link { min-height: 54px; padding-block: 5px; }
+  .link-icon { width: 38px; height: 38px; }
+}

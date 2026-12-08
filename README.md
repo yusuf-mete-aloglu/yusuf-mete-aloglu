@@ -1,5 +1,3 @@
-<div align="center">
+[![Özel karakterler ve sayılarla çizilmiş batı kasabası. Yolda küçük bir çalı yuvarlanıyor, gökyüzünde bir akbaba süzülüyor.](assets/western-characters.gif)](https://leonimos11.github.io/leonimos11/)
 
-<img src="assets/coastal-loop.gif" width="100%" alt="Sayılar ve özel karakterlerle çizilmiş kıyı manzarası; yalnızca deniz hafifçe dalgalanıyor.">
-
-</div>
+[Bağlantı sitemi aç](https://leonimos11.github.io/leonimos11/)

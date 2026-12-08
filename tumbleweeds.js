@@ -1,0 +1,343 @@
+const canvas = document.querySelector(".tumbleweeds");
+const context = canvas.getContext("2d");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const weeds = [];
+const fragments = [];
+const pointer = { x: Infinity, y: Infinity };
+const random = (min, max) => min + Math.random() * (max - min);
+const twigColors = ["#62452e", "#815b39", "#a37b50", "#ba9768"];
+// Flying Vulture Silhouette, CC0: https://freesvg.org/flying-vulture-silhouette
+const vultureImage = new Image();
+vultureImage.src = "assets/vulture.png";
+let width;
+let height;
+let frame;
+let lastTime;
+let spawnIn;
+let flight;
+let wingPhase;
+let escapeCooldown;
+let birdPosition;
+let fallenBird;
+
+function nextFlight(previous) {
+  const fromX = previous?.toX ?? 0.14;
+  const fromY = previous?.toY ?? 0.17;
+
+  if (fromX > 1) {
+    return { fromX, fromY: random(0.1, 0.23), toX: random(0.54, 0.76),
+      toY: random(0.1, 0.23), duration: random(6, 10), heading: -1, elapsed: 0 };
+  }
+
+  if (previous?.heading === 1 && Math.random() < 0.22) {
+    return { fromX, fromY, toX: 1.08, toY: random(0.09, 0.2),
+      duration: random(6, 10), heading: 1, elapsed: 0 };
+  }
+
+  if (previous && !previous.orbit && fromX > 0.23 && fromX < 0.77 && Math.random() < 0.68) {
+    return { fromX, fromY, toX: fromX, toY: fromY, orbit: random(0.055, 0.1),
+      duration: random(5, 8), heading: previous.heading, elapsed: 0 };
+  }
+
+  const heading = fromX < 0.43 ? 1 : -1;
+  return { fromX, fromY, toX: heading === 1 ? random(0.58, 0.84) : random(0.14, 0.46),
+    toY: random(0.09, 0.24), duration: random(7, 14), heading, elapsed: 0 };
+}
+
+function drawVulture(step) {
+  if (fallenBird) {
+    fallenBird.elapsed += step;
+    const { x, y, elapsed } = fallenBird;
+    const drop = y + 33 * elapsed + 250 * elapsed ** 2;
+    if (drop > height + 30) {
+      fallenBird = undefined;
+      flight = nextFlight({ toX: 1.08 });
+      escapeCooldown = 1;
+    } else {
+      paintVulture(x + elapsed * 23, drop, elapsed * 3.5, 1, 0);
+    }
+    return;
+  }
+
+  flight.elapsed += step * (flight.evading ? 1 : 0.56);
+  escapeCooldown = Math.max(0, escapeCooldown - step);
+  if (flight.elapsed >= flight.duration) flight = nextFlight(flight);
+
+  const { fromX, fromY, toX, toY, orbit, heading } = flight;
+  const progress = flight.elapsed / flight.duration;
+  const turn = progress * Math.PI * 2;
+  const glide = Math.sin(progress * Math.PI);
+  const travel = flight.evading ? progress * (1.35 - 0.35 * progress) : progress;
+  const x = orbit
+    ? fromX + Math.sin(turn) * orbit * heading
+    : fromX + (toX - fromX) * travel;
+  const y = orbit
+    ? fromY + (1 - Math.cos(turn)) * 0.027
+    : fromY + (toY - fromY) * travel - glide * 0.023;
+  const bank = orbit ? Math.cos(turn) : heading;
+  if (!vultureImage.naturalWidth) return;
+
+  birdPosition = { x: x * width, y: y * height };
+  if (escapeCooldown === 0 && x > 0 && x < 1
+      && Math.hypot(pointer.x - x * width, pointer.y - y * height) < 26) {
+    const escapeDirection = x > 0.78 ? -1 : x < 0.22 ? 1 : pointer.x > x * width ? -1 : 1;
+    flight = {
+      fromX: x,
+      fromY: y,
+      toX: Math.max(0.08, Math.min(0.92, x + escapeDirection * random(0.17, 0.27))),
+      toY: y < 0.15 ? random(0.18, 0.25) : random(0.08, 0.13),
+      duration: 3.3,
+      heading: escapeDirection,
+      elapsed: 0,
+      evading: true,
+    };
+    escapeCooldown = 3.7;
+  }
+
+  wingPhase += step * (flight.evading ? 24 : 8.5);
+  const flap = Math.sin(wingPhase) * (flight.evading ? 1.25 : 0.68);
+  paintVulture(birdPosition.x, birdPosition.y, bank * 0.12,
+    orbit ? 0.84 + Math.abs(bank) * 0.16 : 1, flap);
+}
+
+function paintVulture(x, y, angle, stretch, flap) {
+  const size = Math.min(24, Math.max(15, width * 0.021));
+  const imageHeight = size * (343 / 531);
+
+  context.save();
+  context.translate(x, y);
+  context.rotate(angle);
+  context.scale(stretch, 1);
+  context.globalAlpha = 0.40;
+  const slices = 18;
+  for (let index = 0; index < slices; index++) {
+    const start = index / slices;
+    const distanceFromBody = Math.abs((index + 0.5) / slices - 0.48) * 2;
+    const flex = flap * distanceFromBody ** 1.6 * imageHeight * 0.33;
+    context.drawImage(vultureImage, 62 + 531 * start, 132, 531 / slices, 343,
+      size * (start - 0.5), -imageHeight / 2 + flex, size / slices, imageHeight);
+  }
+  context.restore();
+}
+
+function resize() {
+  const bounds = canvas.getBoundingClientRect();
+  const ratio = Math.min(devicePixelRatio, 2);
+  width = bounds.width;
+  height = bounds.height;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+function makeWeed(visible = false) {
+  const direction = visible || Math.random() < 0.7 ? 1 : -1;
+  const distant = !visible && Math.random() < 0.6;
+  const nearRadius = random(21, 32);
+  const nearLane = random(0.83, 0.95);
+  const startingLane = distant ? random(0.63, 0.77) : nearLane;
+  return {
+    direction,
+    radius: distant ? nearRadius * 0.48 : nearRadius,
+    nearRadius,
+    x: visible ? width * 0.12 : distant
+      ? width * random(0.32, 0.68)
+      : direction > 0 ? -nearRadius : width + nearRadius,
+    lane: startingLane,
+    startingLane,
+    nearLane,
+    depth: distant ? 0 : 1,
+    age: distant ? 0 : 1,
+    speed: random(56, 92),
+    velocity: 0,
+    roll: 0,
+    twigs: Array.from({ length: 34 }, (_, index) => ({
+      start: random(0, Math.PI * 2),
+      sweep: random(0.45, 2.8),
+      reach: random(0.48, 1),
+      bend: random(-0.75, 0.75),
+      color: twigColors[index % twigColors.length],
+    })),
+  };
+}
+
+function weedY(weed) {
+  return height * weed.lane - weed.radius - 5 * Math.abs(Math.sin(weed.roll * 0.8));
+}
+
+function drawWeed(weed, y) {
+  const { radius, x } = weed;
+  context.save();
+  context.globalAlpha = Math.min(1, weed.age / 0.55) * (0.48 + 0.22 * weed.depth);
+  context.translate(x, y);
+  context.fillStyle = "rgb(49 31 17 / 28%)";
+  context.beginPath();
+  context.ellipse(1, height * weed.lane - y + 2, radius * 0.9, 3, 0, 0, Math.PI * 2);
+  context.fill();
+  context.rotate(weed.roll);
+  context.lineCap = "round";
+  context.lineWidth = 1.3;
+  for (const { start, sweep, reach, bend, color } of weed.twigs) {
+    const end = start + sweep;
+    const tip = radius * reach;
+    context.strokeStyle = color;
+    context.beginPath();
+    context.moveTo(Math.cos(start) * tip, Math.sin(start) * tip);
+    context.quadraticCurveTo(
+      Math.cos(start + bend) * radius * bend,
+      Math.sin(start + bend) * radius * bend,
+      Math.cos(end) * tip,
+      Math.sin(end) * tip,
+    );
+    context.stroke();
+  }
+  context.restore();
+}
+
+function drawFragments(step) {
+  for (let index = fragments.length - 1; index >= 0; index--) {
+    const bit = fragments[index];
+    bit.life -= step;
+    if (bit.life <= 0) {
+      fragments.splice(index, 1);
+      continue;
+    }
+
+    bit.x += bit.vx * step;
+    bit.y += bit.vy * step;
+    bit.vy += 170 * step;
+    bit.angle += bit.spin * step;
+    context.save();
+    context.translate(bit.x, bit.y);
+    context.rotate(bit.angle);
+    context.globalAlpha = 0.68 * bit.life / bit.duration;
+    context.strokeStyle = bit.color;
+    context.lineWidth = 1.4;
+    context.beginPath();
+    context.moveTo(-bit.size, 1);
+    context.quadraticCurveTo(0, -2, bit.size, 0);
+    context.stroke();
+    context.restore();
+  }
+}
+
+function tick(time) {
+  const step = Math.min((time - (lastTime ?? time)) / 1000, 0.04);
+  lastTime = time;
+  context.clearRect(0, 0, width, height);
+  drawVulture(step);
+  spawnIn -= step;
+  if (weeds.length < 2 && spawnIn <= 0) {
+    weeds.push(makeWeed());
+    spawnIn = random(3, 6);
+  }
+
+  for (let index = weeds.length - 1; index >= 0; index--) {
+    const weed = weeds[index];
+    const y = weedY(weed);
+    const ahead = (pointer.x - weed.x) * weed.direction;
+    const nearby = Math.abs(pointer.y - y) <= weed.radius + 20;
+    const blocked = nearby && ahead >= 0 && ahead <= weed.radius + 56;
+    const pushed = nearby && ahead < 0 && ahead >= -weed.radius - 70;
+    const perspectiveSpeed = 0.65 + 0.35 * weed.depth;
+    const targetSpeed = blocked ? 0 : weed.speed * perspectiveSpeed * (pushed ? 2.65 : 1);
+    weed.velocity += (targetSpeed - weed.velocity) * (1 - Math.exp(-14 * step));
+    if (blocked && weed.velocity < 2) weed.velocity = 0;
+    const distance = weed.velocity * step * weed.direction;
+    weed.x += distance;
+    weed.roll += distance / (weed.radius * 0.83);
+    weed.age += step;
+    weed.depth = Math.min(1, weed.depth + Math.abs(distance) / (width * 0.38));
+    weed.radius = weed.nearRadius * (0.48 + 0.52 * weed.depth);
+    weed.lane = weed.startingLane + (weed.nearLane - weed.startingLane) * weed.depth;
+
+    if (weed.x < -weed.radius * 2 || weed.x > width + weed.radius * 2) {
+      weeds.splice(index, 1);
+    } else {
+      drawWeed(weed, weedY(weed));
+    }
+  }
+
+  drawFragments(step);
+  frame = requestAnimationFrame(tick);
+}
+
+function forgetPointer() {
+  pointer.x = Infinity;
+  pointer.y = Infinity;
+}
+
+function updatePointer(event) {
+  const bounds = canvas.getBoundingClientRect();
+  pointer.x = event.clientX - bounds.left;
+  pointer.y = event.clientY - bounds.top;
+}
+
+document.addEventListener("pointermove", event => {
+  if (event.pointerType === "mouse" && !event.target.closest(".links")) {
+    updatePointer(event);
+  } else {
+    forgetPointer();
+  }
+});
+document.documentElement.addEventListener("pointerleave", forgetPointer);
+window.addEventListener("blur", forgetPointer);
+
+document.addEventListener("click", event => {
+  if (reducedMotion.matches || event.detail === 0 || event.target.closest(".links")) return;
+  updatePointer(event);
+  if (birdPosition && Math.hypot(pointer.x - birdPosition.x, pointer.y - birdPosition.y) <= 19) {
+    fallenBird = { ...birdPosition, elapsed: 0 };
+    birdPosition = undefined;
+    forgetPointer();
+    return;
+  }
+  const index = weeds.findLastIndex(weed =>
+    Math.hypot(pointer.x - weed.x, pointer.y - weedY(weed)) <= weed.radius + 6,
+  );
+  forgetPointer();
+  if (index === -1) return;
+
+  const [weed] = weeds.splice(index, 1);
+  const y = weedY(weed);
+  for (const twig of weed.twigs) {
+    const angle = random(0, Math.PI * 2);
+    const speed = random(38, 136);
+    const duration = random(0.35, 0.85);
+    fragments.push({
+      x: weed.x + Math.cos(angle) * weed.radius * 0.3,
+      y: y + Math.sin(angle) * weed.radius * 0.3,
+      vx: Math.cos(angle) * speed + weed.direction * 22,
+      vy: Math.sin(angle) * speed - 40,
+      angle,
+      spin: random(-13, 13),
+      size: random(2, 6),
+      color: twig.color,
+      life: duration,
+      duration,
+    });
+  }
+});
+
+function syncMotion() {
+  cancelAnimationFrame(frame);
+  resize();
+  weeds.length = 0;
+  fragments.length = 0;
+  lastTime = undefined;
+  spawnIn = 2.5;
+  flight = nextFlight();
+  birdPosition = undefined;
+  fallenBird = undefined;
+  wingPhase = 0;
+  escapeCooldown = 0;
+  forgetPointer();
+  if (!reducedMotion.matches) {
+    weeds.push(makeWeed(true));
+    frame = requestAnimationFrame(tick);
+  }
+}
+
+new ResizeObserver(resize).observe(canvas);
+reducedMotion.addEventListener("change", syncMotion);
+syncMotion();
