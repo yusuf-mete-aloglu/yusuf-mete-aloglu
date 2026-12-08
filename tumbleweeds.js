@@ -7,11 +7,13 @@ const pointer = { x: Infinity, y: Infinity };
 const random = (min, max) => min + Math.random() * (max - min);
 const twigColors = ["#62452e", "#815b39", "#a37b50", "#ba9768"];
 const perches = [
-  { x: 1310, y: 263, size: 1, facing: -1 },
-  { x: 1371, y: 266, size: 0.90, facing: 1 },
-  { x: 1145, y: 405, size: 0.76, facing: 1 },
-  { x: 1082, y: 478, size: 0.58, facing: -1 },
+  { x: 848, y: 409, size: 0.74, facing: -1 },
+  { x: 802, y: 447, size: 0.52, facing: 1 },
+  { x: 246, y: 329, size: 0.88, facing: 1 },
+  { x: 1473, y: 211, size: 0.77, facing: -1 },
+  { x: 1347, y: 203, size: 0.97, facing: 1 },
 ];
+const backgroundSize = { width: 1659, height: 948 };
 const perchFlights = new Map();
 const perchFlightDuration = 2.2;
 let perchFlightIn;
@@ -144,9 +146,9 @@ function resize() {
   // Match the background's cover scaling and its responsive horizontal crop.
   const positions = getComputedStyle(canvas.parentElement).backgroundPositionX.split(",");
   const positionX = parseFloat(positions.at(-1)) / 100;
-  perchScale = Math.max(width / 1672, height / 941);
-  perchOffsetX = (width - 1672 * perchScale) * positionX;
-  perchOffsetY = (height - 941 * perchScale) / 2;
+  perchScale = Math.max(width / backgroundSize.width, height / backgroundSize.height);
+  perchOffsetX = (width - backgroundSize.width * perchScale) * positionX;
+  perchOffsetY = (height - backgroundSize.height * perchScale) / 2;
   if (reducedMotion.matches) drawPerchedBirds(0);
 }
 

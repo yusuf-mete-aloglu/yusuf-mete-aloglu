@@ -62,7 +62,7 @@ body { margin: 0; }
   padding: 28px 20px;
   background:
     linear-gradient(180deg, rgb(31 19 15 / 16%), rgb(31 19 15 / 43%)),
-    url("assets/western-town.png") 50% 50% / cover no-repeat;
+    url("assets/bodie.png") 50% 50% / cover no-repeat;
 }
 
 .tumbleweeds {
@@ -350,7 +350,7 @@ a.link:focus-visible {
 }
 
 @media (max-aspect-ratio: 3/4) {
-  .page { background-position: 42% center; }
+  .page { background-position: 38% center; }
 }
 
 @media (max-height: 460px) {
