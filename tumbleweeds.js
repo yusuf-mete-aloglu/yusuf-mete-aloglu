@@ -6,6 +6,17 @@ const fragments = [];
 const pointer = { x: Infinity, y: Infinity };
 const random = (min, max) => min + Math.random() * (max - min);
 const twigColors = ["#62452e", "#815b39", "#a37b50", "#ba9768"];
+const perches = [
+  { x: 1310, y: 263, size: 1, facing: -1 },
+  { x: 1371, y: 266, size: 0.90, facing: 1 },
+  { x: 1145, y: 405, size: 0.76, facing: 1 },
+  { x: 1082, y: 478, size: 0.58, facing: -1 },
+];
+let perchElapsed;
+let perchFlight;
+let perchScale;
+let perchOffsetX;
+let perchOffsetY;
 // Flying Vulture Silhouette, CC0: https://freesvg.org/flying-vulture-silhouette
 const vultureImage = new Image();
 vultureImage.src = "assets/vulture.png";
@@ -128,6 +139,70 @@ function resize() {
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  // Match the background's cover scaling and its responsive horizontal crop.
+  const positions = getComputedStyle(canvas.parentElement).backgroundPositionX.split(",");
+  const positionX = parseFloat(positions.at(-1)) / 100;
+  perchScale = Math.max(width / 1672, height / 941);
+  perchOffsetX = (width - 1672 * perchScale) * positionX;
+  perchOffsetY = (height - 941 * perchScale) / 2;
+  if (reducedMotion.matches) drawPerchedBirds(0);
+}
+
+function drawPerchedBirds(step) {
+  perchElapsed += step;
+  if (perchElapsed >= perchFlight.wait + 2.2) {
+    perchElapsed = 0;
+    perchFlight = { index: Math.floor(random(0, perches.length)), wait: random(7, 14) };
+  }
+
+  for (const [index, bird] of perches.entries()) {
+    let x = perchOffsetX + bird.x * perchScale;
+    let y = perchOffsetY + bird.y * perchScale;
+    if (x < -25 || x > width + 25 || y < 0 || y > height) continue;
+    const progress = index === perchFlight.index ? Math.max(0, (perchElapsed - perchFlight.wait) / 2.2) : 0;
+    const lift = Math.sin(Math.PI * progress);
+    x += Math.sin(progress * Math.PI * 2) * 31 * perchScale;
+    y -= lift * 41 * perchScale;
+
+    context.save();
+    context.translate(x, y);
+    context.scale(bird.size * perchScale * bird.facing, bird.size * perchScale);
+    context.fillStyle = "#403127";
+    context.strokeStyle = "#403127";
+    context.lineWidth = 1.35;
+    if (progress === 0) {
+      context.beginPath();
+      context.moveTo(-2, -4);
+      context.lineTo(-2, 0);
+      context.moveTo(1, -4);
+      context.lineTo(1, 0);
+      context.stroke();
+    } else {
+      const wing = Math.sin(progress * Math.PI * 16) * 5 * lift;
+      context.beginPath();
+      context.moveTo(-2, -7);
+      context.quadraticCurveTo(-6, -14 - wing, -14, -10 - wing);
+      context.quadraticCurveTo(-10, -5 - wing, -2, -5);
+      context.quadraticCurveTo(5, -5 - wing, 12, -10 - wing);
+      context.quadraticCurveTo(5, -13 - wing, -2, -7);
+      context.fill();
+    }
+    context.beginPath();
+    context.moveTo(-7, -7);
+    context.lineTo(-13, -3);
+    context.lineTo(-4, -4);
+    context.fill();
+    context.beginPath();
+    context.ellipse(-2, -6.5, 7, 4, -0.27, 0, Math.PI * 2);
+    context.ellipse(3, -11, 3.5, 3.5, 0, 0, Math.PI * 2);
+    context.fill();
+    context.beginPath();
+    context.moveTo(5, -12);
+    context.lineTo(10, -10.5);
+    context.lineTo(5, -10);
+    context.fill();
+    context.restore();
+  }
 }
 
 function makeWeed(visible = false) {
@@ -225,6 +300,7 @@ function tick(time) {
   const step = Math.min((time - (lastTime ?? time)) / 1000, 0.04);
   lastTime = time;
   context.clearRect(0, 0, width, height);
+  drawPerchedBirds(step);
   drawVulture(step);
   spawnIn -= step;
   if (weeds.length < 2 && spawnIn <= 0) {
@@ -321,6 +397,8 @@ document.addEventListener("click", event => {
 
 function syncMotion() {
   cancelAnimationFrame(frame);
+  perchElapsed = 0;
+  perchFlight = { index: 0, wait: 6 };
   resize();
   weeds.length = 0;
   fragments.length = 0;
