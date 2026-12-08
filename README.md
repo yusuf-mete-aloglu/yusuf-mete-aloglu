@@ -5,5 +5,5 @@
 <h1 align="center">Yusuf Mete Aloğlu</h1>
 
 <p align="center">
-  <a href="https://leonimos11.github.io/leonimos11/" target="_blank" rel="noopener noreferrer">Links</a>
+  <a href="https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/" target="_blank" rel="noopener noreferrer">Links</a>
 </p>
