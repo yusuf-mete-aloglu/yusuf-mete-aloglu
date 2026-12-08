@@ -1,6 +1,8 @@
 <p align="center">
-  <img width="100%" src="assets/western-town-binary-motion.webp" alt="A Western town, a flying vulture, and rolling tumbleweeds drawn in binary digits.">
+  <img width="100%" src="assets/bodie.png" alt="A painting of Bodie with wooden storefronts along a dirt road.">
 </p>
+
+<p align="center">Bodie, California, USA</p>
 
 <h1 align="center">Yusuf Mete Aloğlu</h1>
 
