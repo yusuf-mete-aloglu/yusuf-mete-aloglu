@@ -87,15 +87,16 @@ body { margin: 0; }
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: clamp(12px, 4vw, 22px);
+  gap: clamp(16px, 4.8vw, 28px);
   margin-bottom: 24px;
+  translate: 0 -6px;
   text-align: left;
 }
 
 .profile-photo {
   position: relative;
   flex: none;
-  width: clamp(64px, 19vw, 92px);
+  width: clamp(70px, 21vw, 100px);
   aspect-ratio: 1;
   overflow: hidden;
   border: 3px solid rgb(255 232 204 / 60%);
@@ -127,7 +128,7 @@ body { margin: 0; }
 
 .profile h1 {
   margin: 0;
-  font: 450 clamp(1.45rem, 5.3vw, 2rem)/1.02 Fraunces, Georgia, serif;
+  font: 450 clamp(1.55rem, 5.7vw, 2.15rem)/1.02 Fraunces, Georgia, serif;
   text-shadow: 0 2px 14px #261810;
 }
 
@@ -138,7 +139,7 @@ body { margin: 0; }
 
 .profile-surname {
   display: block;
-  font-size: clamp(2.2rem, 9vw, 3.3rem);
+  font-size: clamp(2.35rem, 9.5vw, 3.55rem);
   font-weight: 750;
   letter-spacing: -0.035em;
 }
