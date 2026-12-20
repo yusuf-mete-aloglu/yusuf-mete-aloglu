@@ -1,5 +1,5 @@
-import "../../portfolio-content.js";
-import "../../editorial-motion.js";
+import "../../scripts/portfolio-content.js";
+import "../../scripts/editorial-motion.js";
 
 const buttons = document.querySelector(".variant-switch");
 const stage = document.querySelector(".emblem-stage");

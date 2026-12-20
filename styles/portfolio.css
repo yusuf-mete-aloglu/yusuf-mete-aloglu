@@ -131,11 +131,11 @@ nav{font-size:14px;gap:4vw}
 .cover{display:grid;place-items:center;position:relative;aspect-ratio:1.48;isolation:isolate;container-type:inline-size}
 .cover>*{transition:scale .8s cubic-bezier(.2,.8,.25,1)}
 .work-grid a:is(:hover,:focus-visible) .cover>*{scale:1.07}
-.cover:before{content:"";position:absolute;inset:0;background:url(assets/grain.svg);opacity:.14;mix-blend-mode:overlay;pointer-events:none}
+.cover:before{content:"";position:absolute;inset:0;background:url(../assets/grain.svg);opacity:.14;mix-blend-mode:overlay;pointer-events:none}
 .cover.karga{background:radial-gradient(ellipse at 55% -30%,#476380,#182d44 50%,#07111d)}
 .karga img{width:54%;filter:drop-shadow(0 14px 21px #020c17aa)}
 .cover.portfolio{background:radial-gradient(ellipse at 30% 0,#8a502c,#361c10 65%,#1a0e08);color:#ffd4a3}
-.cover.portfolio:before{background:url(assets/leather-Diffuse.jpg) center/cover;opacity:.53;mix-blend-mode:soft-light}
+.cover.portfolio:before{background:url(../assets/leather-Diffuse.jpg) center/cover;opacity:.53;mix-blend-mode:soft-light}
 .cover.portfolio svg{width:54%;filter:drop-shadow(1px 3px 2px #130904)}
 #reader>.cover{margin-top:6vh;aspect-ratio:2.25}
 #reader>.cover img{width:40%}
@@ -306,11 +306,11 @@ main{position:relative}
 .marks img:nth-of-type(4){width:clamp(88px,8.1vw,130px);translate:0 -12%;rotate:-5deg}
 
 /* Personal stationery on a leather desk */
-figure.type-art{background:linear-gradient(125deg,#1b0f0a16,#1b0e08b0),url(assets/leather-Diffuse.jpg) center/cover;border-radius:15px}
+figure.type-art{background:linear-gradient(125deg,#1b0f0a16,#1b0e08b0),url(../assets/leather-Diffuse.jpg) center/cover;border-radius:15px}
 .type-art:before,.folio-sheet{position:absolute;width:72%;aspect-ratio:1.24;border-radius:2px;box-shadow:0 3cqw 6cqw #1c0e0b77}
 .type-art:before{content:"";background:#ae7950;rotate:7deg;translate:2% 4%}
 .folio-sheet{display:grid;place-items:center;color:#472313;rotate:-4deg;background:linear-gradient(126deg,#ffefd7,#e6caa6)}
-.folio-sheet:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 6cqw,#84563126 6cqw calc(6cqw + 1px)),url(assets/grain.svg);opacity:.57}
+.folio-sheet:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 6cqw,#84563126 6cqw calc(6cqw + 1px)),url(../assets/grain.svg);opacity:.57}
 .proof{position:absolute;top:8%;left:9%;right:9%;display:flex;justify-content:space-between;align-items:center}
 .proof b{font:500 4.5cqw Lora}
 .proof i{display:inline-block;width:3cqw;aspect-ratio:1;border-radius:50%;margin-left:.7cqw;background:#201611}

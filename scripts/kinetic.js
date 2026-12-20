@@ -289,7 +289,7 @@
   new ResizeObserver(resize).observe(button);
   async function setup() {
     resize();
-    const T = location.protocol === 'file:' ? null : await import('./vendor/three.min.js').catch(() => null);
+    const T = location.protocol === 'file:' ? null : await import('../vendor/three.min.js').catch(() => null);
     const gl = T && canvas.getContext('webgl2', { alpha: true, antialias: true });
     render = gl ? hat(T, gl) : flatHat();
     if(gl){
