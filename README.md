@@ -7,15 +7,11 @@
 <h1 align="center">Yusuf Mete Aloğlu</h1>
 
 <p align="center">
-  vibing and coding
+  vibing and coding · Istanbul
 </p>
 
 <p align="center">
-  📍 Istanbul, Türkiye
-</p>
-
-<p align="center">
-  <a href="https://ymetealoglu.xyz/">ymetealoglu</a> · <a href="https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/">LinkedIn</a> · <a href="https://cal.com/yusuf-mete-aloglu-wzncqm/30-dakika">Cal.com</a>
+  <a href="https://ymetealoglu.xyz/">Portfolio</a> · <a href="https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/">LinkedIn</a> · <a href="https://cal.com/yusuf-mete-aloglu-wzncqm/30-dakika">Cal.com</a>
 </p>
 
 ---
