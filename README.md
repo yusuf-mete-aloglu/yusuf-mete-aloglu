@@ -4,7 +4,7 @@ Personal portfolio featuring selected projects, design and development work, and
 
 ## About
 
-[Portfolio](https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/) · [Links](https://yusuf-mete-aloglu.github.io/links/) · [GitHub](https://github.com/yusuf-mete-aloglu)
+[Portfolio](https://ymetealoglu.xyz/) · [Links](https://ymetealoglu.xyz/links/) · [GitHub](https://github.com/yusuf-mete-aloglu)
 
 ## Run locally
 
