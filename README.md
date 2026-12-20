@@ -7,7 +7,15 @@
 <h1 align="center">Yusuf Mete Aloğlu</h1>
 
 <p align="center">
-  <a href="https://ymetealoglu.xyz/">Portfolio</a> · <a href="https://ymetealoglu.xyz/links/" target="_blank" rel="noopener noreferrer">Links</a>
+  vibing and coding
+</p>
+
+<p align="center">
+  📍 Istanbul, Türkiye
+</p>
+
+<p align="center">
+  <a href="https://ymetealoglu.xyz/">ymetealoglu</a> · <a href="https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/">LinkedIn</a> · <a href="https://cal.com/yusuf-mete-aloglu-wzncqm/30-dakika">Cal.com</a>
 </p>
 
 ---
