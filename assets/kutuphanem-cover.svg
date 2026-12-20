@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-labelledby="title desc">
+  <title id="title">Kütüphanem</title>
+  <desc id="desc">Illustrated cover for a personal library application, with a row of books on a shelf.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#203e39"/><stop offset="1" stop-color="#101f20"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#e5c38c"/><stop offset="1" stop-color="#b48651"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#c9d8c3" stroke-opacity=".07"/></pattern>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h960v640H0z"/><path fill="url(#grid)" d="M0 0h960v640H0z"/>
+  <circle cx="730" cy="300" r="210" fill="#a7c6a2" opacity=".08"/>
+  <g fill="none" stroke="#c5d4b8" stroke-opacity=".25"><circle cx="730" cy="300" r="210"/><circle cx="730" cy="300" r="180" stroke-dasharray="3 8"/></g>
+  <g font-family="Georgia,serif" fill="#f0e6d2"><text x="72" y="300" font-size="72" letter-spacing="-4">Kütüphanem</text></g>
+  <path d="M75 326h76" stroke="#d6ae73" stroke-width="3"/>
+  <text x="74" y="369" fill="#bdcdbd" font-family="Arial,sans-serif" font-size="21" letter-spacing="3">PERSONAL LIBRARY</text>
+  <g transform="translate(558 162)">
+    <g transform="rotate(-12 45 230)"><rect x="13" y="65" width="57" height="217" rx="5" fill="#aa694c"/><path d="M23 82h37m-37 178h37" stroke="#e1b68c" stroke-width="3"/></g>
+    <rect x="76" y="23" width="65" height="259" rx="5" fill="url(#gold)"/><path d="M88 46h41m-41 9h41m-41 201h41" stroke="#765236" stroke-width="3"/>
+    <rect x="148" y="48" width="52" height="234" rx="5" fill="#769382"/><path d="M158 68h32m-32 194h32" stroke="#cad1a8" stroke-width="3"/>
+    <rect x="207" y="0" width="70" height="282" rx="5" fill="#b9a88b"/><path d="M219 26h46m-46 231h46" stroke="#6e624f" stroke-width="3"/>
+    <rect x="-6" y="282" width="304" height="8" rx="4" fill="#d2ac74"/>
+  </g>
+</svg>
