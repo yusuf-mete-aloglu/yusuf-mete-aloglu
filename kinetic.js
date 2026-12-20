@@ -3,13 +3,9 @@
   const TAU = Math.PI * 2;
   const button = document.querySelector('.sculpture');
   const canvas = button.querySelector('canvas');
-  const pause = document.querySelector('.motion-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let mode = 0,
-    previous = 0,
-    change = 1,
-    time = 0,
+  let time = 0,
     scroll = 0;
   let pointerX = 0,
     pointerY = 0,
@@ -20,21 +16,82 @@
     visible = false,
     last = 0,
     frame = 0,
-    render,
-    start;
-  let drag = null, moved = false, yaw = 0, pitch = 0, spin = 0, scan = 0;
-  const dev = document.querySelector('.dev');
+    render;
+  // Both views track user rotation relative to their current camera pose.
+  window.hatGesture=function(node,enabled,redraw){
+    const angle={x:0,y:0};
+    let pointer,frame,last,goalX=0,goalY=0;
+    function smooth(now){
+      const dt=Math.min(48,now-last);
+      last=now;
+      const gain=1-Math.exp(-dt/(pointer?54:190));
+      angle.x+=(goalX-angle.x)*gain;
+      angle.y+=(goalY-angle.y)*gain;
+      const settled=Math.abs(angle.x-goalX)+Math.abs(angle.y-goalY)<.001;
+      if(settled){angle.x=goalX;angle.y=goalY}
+      frame=settled?0:requestAnimationFrame(smooth);
+      if(enabled())redraw();
+    }
+    function wake(){
+      if(frame)return;
+      last=performance.now();frame=requestAnimationFrame(smooth);
+    }
+    node.onpointerdown=e=>{
+      if(!enabled()||e.button!==0||!e.isPrimary)return;
+      pointer={id:e.pointerId,x:e.clientX,y:e.clientY,unit:5/Math.min(node.clientWidth,node.clientHeight)};
+      goalX=angle.x;goalY=angle.y;
+      node.classList.add('turning');
+      node.setPointerCapture(e.pointerId);
+    };
+    node.onpointermove=e=>{
+      if(pointer?.id!==e.pointerId)return;
+      goalX=Math.max(-1.15,Math.min(1.15,goalX+(e.clientY-pointer.y)*pointer.unit));
+      goalY+=(e.clientX-pointer.x)*pointer.unit;
+      pointer.x=e.clientX;pointer.y=e.clientY;wake();
+    };
+    function release(){
+      if(!pointer)return;
+      const id=pointer.id;pointer=null;
+      if(node.hasPointerCapture(id))node.releasePointerCapture(id);
+      node.classList.remove('turning');
+      angle.y=Math.atan2(Math.sin(angle.y),Math.cos(angle.y));
+      goalX=goalY=0;wake();
+    }
+    node.onlostpointercapture=node.onpointercancel=node.onpointerup=release;
+    window.addEventListener('blur',release);
+    return {angle,release};
+  };
+  const grip=window.hatGesture(button,()=>visible&&!button.inert,request);
   const sequence = window.createOpening?.(point);
-  const smooth = (t) => t * t * (3 - 2 * t);
   function point(a,u=1) {
     const s=Math.sin(a), c=Math.cos(a);
     return [s*(1.53+2.02*u-.34*u**4*s*s),
-      -.65+.11*u+u**3*(.93*s**4-.39*c**5)+.05*u*Math.sin(3*a),c*(1.79+1.95*u)];
+      -.65+.11*u+u**3*(.78*s**4-.39*c**5)+.05*u*Math.sin(3*a),c*(1.79+1.95*u)];
   }
   function pose(){
-    return {zoom:1.03, ax:pitch+.32+rx*.26+.05*Math.cos(time*.65)+displayScroll*.42,
-      ay:yaw-.52+ry*.54+.18*Math.sin(time*.58)+displayScroll*1.4,
-      az:-.14+.05*Math.sin(time*.76)-displayScroll*.45};
+    return {zoom:1.03, ax:grip.angle.x+.32+rx*.26+.05*Math.cos(time*.65)+displayScroll*.16,
+      ay:grip.angle.y-.52+ry*.54+.18*Math.sin(time*.58)+displayScroll*.63,
+      az:-.14+.05*Math.sin(time*.76)-displayScroll*.18};
+  }
+  const strokes=[document.querySelector('.hero .brim-line path'),document.querySelector('.finale .brim-line path')];
+  // The same cubic flourish travels left to right in both scenes.
+  function trace(box,incoming,project){
+    if(!box)return;
+    const path=strokes[Number(incoming)],{phase,w,h,side,left,top}=box;
+    if(phase<=0||phase>=1.55){path.style.opacity=0;return}
+    const [u,v]=project(incoming?-1:1);
+    const edge=left+u*side,baseline=top+v*side;
+    const start=incoming?-6:edge-3,span=incoming?edge+9:w+6-start;
+    // With little space beside the rim, turn the flourish up into the sky.
+    const lift=Math.max(0,Math.min(1,(105-span)/73));
+    const bend=Math.min(62,span*.32+lift*35,h*.09);
+    const at=(x,y)=>[(start+span*x).toFixed(1),(baseline+bend*y-lift*63*(incoming?1-x:x)).toFixed(1)].join(' ');
+    path.setAttribute('d','M'+at(0,0)+' C'+at(.19,.42)+' '+at(.72,-1.13)+' '+at(.48,-.66)+' S'+at(.39,.57)+' '+at(.64,.23)+' Q'+at(.86,-.08)+' '+at(1,0));
+    const ease=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)};
+    const draw=ease(phase),erase=ease((phase-1)/.55);
+    path.style.strokeDasharray=(draw-erase)+' 2';
+    path.style.strokeDashoffset=-erase;
+    path.style.opacity=Math.min(1,phase*12,Math.max(0,span/25));
   }
   function hat(T,gl){
     const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
@@ -45,7 +102,7 @@
       light.position.set(x,y,z); scene.add(light);return light;
     }
     const key=lamp(0xfff2e2,3.15,-4,6,4);
-    const rim=lamp(0xffbc77,4.55,3,2,-4);
+    const rim=lamp(0xffae5c,4.55,3,2,-4);
     lamp(0xffedd5,1.35,-3,-1,-4);
 
     // Poly Haven Brown Leather, CC0. Keep grain scale consistent around the brim.
@@ -60,20 +117,18 @@
     const hide={
       map:hideMap('Diffuse',4),normalMap:hideMap('nor_gl',4),
       roughnessMap:hideMap('Rough',4),normalScale:new T.Vector2(.54,.54),
-      roughness:.89,side:T.DoubleSide
+      roughness:1,side:T.DoubleSide
     };
     hide.map.colorSpace=T.SRGBColorSpace;
-    const leather=new T.MeshStandardMaterial({...hide,vertexColors:true});
-    const band=new T.MeshStandardMaterial({...hide,color:0xb29179,roughness:.78});
+    const leather=new T.MeshStandardMaterial({...hide,vertexColors:true,color:0xcdb8a5});
+    const band=new T.MeshStandardMaterial({...hide,color:0xc79868,roughness:.97});
     const brass=new T.MeshStandardMaterial({color:0xbf8e55,metalness:.58,roughness:.38});
     const thread=new T.MeshBasicMaterial({color:0x98704b});
-    const net=new T.LineBasicMaterial({color:0xeac396,transparent:true,opacity:0});
-    const wires=new T.Group();group.add(wires);
     function mesh(g,m){
       const obj=new T.Mesh(g,m);group.add(obj);return obj;
     }
     function surface(fn,rows,mat,shade){
-      const xyz=[],uv=[],colors=[],faces=[],lines=[];
+      const xyz=[],uv=[],colors=[],faces=[];
       const N=160;
       for(let j=0;j<=rows;j++)for(let i=0;i<=N;i++){
         const u=j/rows,a=i*TAU/N,k=j*(N+1)+i;
@@ -87,14 +142,10 @@
         const light=shade(a,u);
         colors.push(light,light,light);
         if(i<N&&j<rows)faces.push(k,k+1,k+N+1,k+1,k+N+2,k+N+1);
-        if(i<N&&j%4===0)lines.push(k,k+1);
-        if(j<rows&&i%5===0)lines.push(k,k+N+1);
       }
       const g=new T.BufferGeometry();
       for(const [key,arr,n] of [['position',xyz,3],['uv',uv,2],['color',colors,3]])g.setAttribute(key,new T.Float32BufferAttribute(arr,n));
       g.setIndex(faces);g.computeVertexNormals(); mesh(g,mat);
-      const grid=new T.BufferGeometry();grid.setAttribute('position',g.attributes.position);grid.setIndex(lines);
-      wires.add(new T.LineSegments(grid,net));
     }
     // Crown: a rolled shoulder around a recessed cattleman's crease.
     function crown(a,u){
@@ -136,48 +187,51 @@
         ring.position.copy(pin.position).multiplyScalar(1.015);ring.rotation.y=a;
       }
     }
-    const colors=[new T.Color(1.05,1.03,1.21),new T.Color(.72,1.2,2.4),new T.Color(5.2,8,14)];
-    const tint=colors[0].clone(), from=tint.clone();
-    let lastMode=mode;
+    // Average nearby rim vertices so the anchor glides as the hat rotates.
+    const rimPoints=Array.from({length:80},(_,i)=>new T.Vector3(...point(i*TAU/80)));
+    const projected=new T.Vector3();
+    function anchor(direction){
+      let x=0,y=0,total=0;
+      for(const vertex of rimPoints){
+        projected.copy(vertex).applyMatrix4(group.matrixWorld).project(camera);
+        const weight=Math.exp(75*(direction*projected.x-1));
+        x+=projected.x*weight;y+=projected.y*weight;total+=weight;
+      }
+      return [.5+.5*x/total,.5-.5*y/total];
+    }
     return p=>{
-      if(lastMode!==mode){from.copy(tint);lastMode=mode}
-      key.position.set(-4+ry*1.5,6-rx,4);
-      rim.position.set(3-ry,2.5+rx,-4);
-      rim.intensity=3.8+.36*ry;
+      const sun=p.light??1;
+      key.position.set(-5+4.1*sun+ry,6-rx,4);
+      key.intensity=1.16+1.64*sun;
+      rim.position.set(5-3.6*sun-ry,2.5+rx,-4);
+      rim.intensity=3.94-1.36*sun+.36*ry;
       // Render at the enlarged display size, including paused close-ups.
       const level=Math.ceil((p.screenScale||1)*2)/2;
-      const side=Math.min(innerWidth<801?920:1440,Math.ceil(canvas.clientWidth*level*Math.min(2,Math.max(devicePixelRatio,1.55))));
+      const side=Math.min(innerWidth<801?720:1320,Math.ceil(canvas.clientWidth*level*Math.min(2,Math.max(devicePixelRatio,1.55))));
       if(side && canvas.width!==side) renderer.setSize(side,side,false);
       renderer.setViewport(0,0,canvas.width,canvas.height);
       camera.position.z=p.distance||14.3;
       camera.zoom=p.lens||1;camera.updateProjectionMatrix();
       group.rotation.set(p.ax,p.ay,p.az);group.scale.setScalar(p.zoom);
-      tint.copy(from).lerp(colors[mode],smooth(change));
-      leather.color.copy(tint).multiplyScalar(1-.89*scan);
-      wires.visible=scan>.01;net.opacity=scan*.85;wires.scale.setScalar(1.007);
       renderer.render(scene,camera);
+      trace(p.line,!!p.closing,anchor);
     };
   }
-  function wire(){
-    const ctx=canvas.getContext('2d');
+  function flatHat(){
+    const image=new Image(),ctx=canvas.getContext('2d');
+    image.onload=request;
+    image.src='assets/hat.webp';
     return p=>{
-      const s=canvas.width/800;
-      ctx.setTransform(s,0,0,s,400*s,400*s);ctx.clearRect(-400,-400,800,800);
-      ctx.rotate(p.az);
-      ctx.fillStyle=['#ad6337','#62473a','#d7a574'][mode];ctx.strokeStyle='#efc189';ctx.lineWidth=4;
-      ctx.beginPath();ctx.ellipse(0,66,322,85+p.ax*34,0,0,TAU);ctx.fill();ctx.stroke();
-      ctx.beginPath();ctx.moveTo(-163,62);ctx.bezierCurveTo(-138,-204,-170,-196,0,-166);
-      ctx.bezierCurveTo(158,-193,121,-192,165,62);ctx.quadraticCurveTo(0,125,-163,62);ctx.fill();ctx.stroke();
-      ctx.strokeStyle='#482517';ctx.lineWidth=38;ctx.beginPath();ctx.moveTo(-157,31);ctx.quadraticCurveTo(0,91,157,31);ctx.stroke();
+      if(image.naturalWidth)ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      trace(p.line,false,()=>[.94,.54]);
     };
   }
-
   function request() {
     if (!frame && visible && render && !document.hidden) frame = requestAnimationFrame(tick);
   }
   function tick(stamp) {
     frame = 0;
-    if (!visible || document.hidden || document.querySelector('dialog[open]')) return;
+    if (!visible || document.hidden || document.querySelector("main[inert]")) return;
     const dt = Math.min(0.05, (stamp - last) / 1000);
     if (!paused && dt < 1 / (68)) {
       request();
@@ -186,102 +240,32 @@
     last = stamp;
     if (!paused) {
       time += dt;
-      change = Math.min(1, change + dt / 1.12);
+
 
       rx += (pointerY - rx) * (1 - Math.exp(-dt * 6));
       ry += (pointerX - ry) * (1 - Math.exp(-dt * 6));
       displayScroll += (scroll - displayScroll) * (1 - Math.exp(-dt * 8));
     }
-    const target = dev.getAttribute('aria-pressed') === 'true' || (drag && moved) ? 1 : 0;
-    scan += (target - scan) * (paused ? 1 : 1 - Math.exp(-dt * 7));
-    if (!paused && !drag) {
-      yaw += spin * dt;
-      spin *= Math.exp(-dt * 4);
-    }
-    const opening = 0;
     const p = pose();
     const shot = sequence?.draw(p,dt,paused);
-    if ((!shot || shot.visible) && scroll < .88) render(p, opening);
-    button.style.setProperty('--ring-angle', time * 15 + displayScroll * 155 + 'deg');
-    if (!paused && !shot?.idle) request();
-  }
-  function label() {
-    const en = document.documentElement.lang === 'en';
-    const instruction = paused
-      ? en
-        ? 'Resume motion'
-        : 'Hareketi başlat'
-      : en
-        ? 'Pause motion'
-        : 'Hareketi duraklat';
-    pause.setAttribute('aria-label', instruction);
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.title = instruction;
-  }
-  function toggle(next) {
-    paused = next;
-    label();
-    if (paused) {
-      change = 1;
+    if ((!shot || shot.visible) && scroll < .88) {
+      p.distance-=displayScroll*2.4;
+      render(p);
     }
-    start = -5000;
-    request();
+    if (!paused && !shot?.idle && scroll<.88) request();
   }
-  pause.onclick = () => toggle(!paused);
-  new MutationObserver(label).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['lang'],
-  });
-  reduced.addEventListener('change', () => toggle(reduced.matches));
-  new MutationObserver(() => request()).observe(dev, {attributes:true, attributeFilter:['aria-pressed']});
-  button.onpointerdown = e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    moved = false;
-    spin = 0;
-    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, stamp:e.timeStamp};
-    button.setPointerCapture(e.pointerId);
-  };
-  button.onlostpointercapture = e => {
-    if (drag?.id !== e.pointerId) return;
-    if (paused || e.timeStamp - drag.stamp > 90) spin = 0;
-    drag = null;
-    button.classList.remove('turning');
-    request();
-  };
-  button.onclick = e => {
-    if (moved && e.detail) return;
-    previous = mode;
-    mode = (mode + 1) % 3;
-    change = paused ? 1 : 0;
-    if (paused) previous = mode;
-    pause.querySelector('.scene-number').textContent = '0' + (mode + 1) + ' / 03';
-    request();
-  };
-  button.addEventListener('pointermove', (event) => {
-    if (drag && event.pointerId === drag.id) {
-      const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
-      if (!moved && Math.hypot(dx, dy) < 6) return;
-      moved = true;
-      button.classList.add('turning');
-      const unit = TAU / button.clientWidth;
-      yaw += dx * unit;
-      pitch += dy * unit;
-      spin = Math.max(-9, Math.min(9, dx * unit * 1000 / Math.max(8, event.timeStamp - drag.stamp)));
-      drag.x = event.clientX;
-      drag.y = event.clientY;
-      drag.stamp = event.timeStamp;
-      request();
-      return;
-    }
-    if (paused) return;
-    const rect = button.getBoundingClientRect();
-    pointerX = (2 * (event.clientX - rect.left)) / rect.width - 1;
-    pointerY = (2 * (event.clientY - rect.top)) / rect.height - 1;
+  reduced.addEventListener('change',()=>{paused=reduced.matches;request()});
+  button.addEventListener('pointermove',event=>{
+    if(paused||event.pointerType!=='mouse'||event.buttons)return;
+    const rect=button.getBoundingClientRect();
+    pointerX=(event.clientX-rect.left)*2/rect.width-1;
+    pointerY=(event.clientY-rect.top)*2/rect.height-1;
   });
   button.onpointerleave = () => (pointerX = pointerY = 0);
   const onScroll = () => {
     const runway = sequence?.length() || 0;
     scroll = Math.min(1, Math.max(0, (scrollY - runway) / innerHeight));
+    if(scroll>.05||button.inert)grip.release();
     request();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -307,10 +291,17 @@
     resize();
     const T = location.protocol === 'file:' ? null : await import('./vendor/three.min.js').catch(() => null);
     const gl = T && canvas.getContext('webgl2', { alpha: true, antialias: true });
-    render = gl ? hat(T, gl) : wire();
+    render = gl ? hat(T, gl) : flatHat();
+    if(gl){
+      window.renderFarewell=(target,t,x=0,y=0,box)=>{
+        render({closing:true,line:box,ax:.46-.28*t+x,ay:-1.32+1.36*t+y,az:-.23+.23*t,zoom:.84+.25*t,distance:15.6-1.45*t,light:t});
+        target.drawImage(canvas,0,0,target.canvas.width,target.canvas.height);
+      };
+    }
+    if(!gl)window.traceFallback=box=>trace(box,true,()=>[.045,.58]);
     sequence?.connect(request);
-    start = performance.now();
-    label();
+    window.dispatchEvent(new Event('hatready'));
+
     request();
   }
   setup();

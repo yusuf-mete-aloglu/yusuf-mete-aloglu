@@ -1,26 +1,11 @@
-<p align="center">
-  <img width="100%" src="assets/bodie-binary-motion.webp" alt="Bodie’s storefronts, road, vulture, and tumbleweeds drawn with binary digits.">
-</p>
+# Yusuf Mete Aloğlu
 
-<p align="center">Bodie, California, USA</p>
-
-<h1 align="center">Yusuf Mete Aloğlu</h1>
-
-<p align="center">
-  <a href="https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/">Portfolio</a> · <a href="https://yusuf-mete-aloglu.github.io/links/" target="_blank" rel="noopener noreferrer">Links</a>
-</p>
-
----
+Personal portfolio featuring selected projects, design and development work, and a booking calendar.
 
 ## About
 
-I work on web projects and personal tools.
+[Portfolio](https://ymetealoglu.xyz/) · [Links](https://ymetealoglu.xyz/links/) · [GitHub](https://github.com/yusuf-mete-aloglu)
 
-Sites: [Portfolio](https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/) · [Links](https://yusuf-mete-aloglu.github.io/links/)
+## Run locally
 
-## Selected Projects
-
-- [Karga İHA](https://github.com/yusuf-mete-aloglu/karga-iha): A site introducing the student team, its work, projects, and events.
-- [Kütüphanem](https://github.com/yusuf-mete-aloglu/kutuphanem-demo): A Turkish personal library app and browser demo.
-- [Links](https://github.com/yusuf-mete-aloglu/links): A personal links and booking page.
-- [Portfolio](https://github.com/yusuf-mete-aloglu/yusuf-mete-aloglu): A personal portfolio of my projects and work.
+Serve this directory with any static HTTP server. The site includes English and Turkish language options.
