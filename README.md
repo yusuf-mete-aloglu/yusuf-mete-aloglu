@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ymetealoglu.xyz/">Portfolio</a> · <a href="https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/">LinkedIn</a> · <a href="https://cal.com/yusuf-mete-aloglu-wzncqm/30-dakika">Cal.com</a>
+  <a href="https://ymetealoglu.com/">Portfolio</a> · <a href="https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/">LinkedIn</a> · <a href="https://cal.com/yusuf-mete-aloglu-wzncqm/30-dakika">Cal.com</a>
 </p>
 
 ---
