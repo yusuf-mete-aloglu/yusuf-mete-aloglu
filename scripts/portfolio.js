@@ -35,12 +35,12 @@ function src(file){
  const localized=/^karga-(home|work|team|mobile)$/.test(file)?'-'+lang:
    file==='karga-process'&&lang==='en'?'-en':
    lang==='tr'&&/^(functional-|portfolio-)/.test(file)?'-tr':'';
- return 'assets/'+file+localized+(file.includes('.')?'':'.webp')+(file.startsWith('functional-')?'?v=116':'');
+ return 'assets/'+file+localized+(file.includes('.')?'':'.webp')+(file.startsWith('functional-')?'?v=117':'');
 }
 const pic=(file,title)=>'<img loading="lazy" src="'+src(file)+'" alt="'+tr(title)+'">';
 const art={
  karga:'<img src="assets/karga-acik.webp" alt="">',
- functional:'<img src="assets/functional.svg?v=116" alt="Functional">',
+ functional:'<img src="assets/functional.svg?v=117" alt="Functional">',
  portfolio:'<svg viewBox="0 0 360 148"><use href="#signature-traces"/></svg>'
 };
 function cover(p){
