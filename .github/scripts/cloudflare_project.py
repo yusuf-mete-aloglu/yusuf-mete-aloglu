@@ -17,7 +17,7 @@ def main():
     matches = []
     page = 1
     while True:
-        url = f"https://api.cloudflare.com/client/v4/accounts/{account}/pages/projects?page={page}&per_page=100"
+        url = f"https://api.cloudflare.com/client/v4/accounts/{account}/pages/projects?page={page}&per_page=10"
         request = urllib.request.Request(url, headers={
             "Authorization": f"Bearer {token}",
             "User-Agent": "portfolio-pages-deployment/1.0",
