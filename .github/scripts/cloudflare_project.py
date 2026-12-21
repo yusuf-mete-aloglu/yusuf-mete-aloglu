@@ -18,12 +18,23 @@ def main():
     page = 1
     while True:
         url = f"https://api.cloudflare.com/client/v4/accounts/{account}/pages/projects?page={page}&per_page=100"
-        request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+        request = urllib.request.Request(url, headers={
+            "Authorization": f"Bearer {token}",
+            "User-Agent": "portfolio-pages-deployment/1.0",
+            "Accept": "application/json",
+        })
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 data = json.load(response)
+        except urllib.error.HTTPError as error:
+            try:
+                body = json.load(error)
+                codes = [item.get("code") for item in body.get("errors", []) if isinstance(item.get("code"), int)]
+            except (ValueError, OSError):
+                codes = []
+            raise SystemExit(f"Cloudflare API returned HTTP {error.code}; error codes: {codes}. Check the account ID and Pages token.") from None
         except (urllib.error.URLError, ValueError):
-            raise SystemExit("Cloudflare project lookup failed. Check the account and Pages permissions.") from None
+            raise SystemExit("Cloudflare API connection or response failed. Retry or check the API status.") from None
         if not data.get("success"):
             raise SystemExit("Cloudflare could not list Pages projects.")
         matches.extend(p for p in data["result"] if DOMAIN in [d.lower().rstrip(".") for d in p.get("domains", [])])
