@@ -17,7 +17,7 @@ const projects=[
  ['functional-catalog',['One catalogue','Tek katalog'],['I organised 40 tools into categories and added featured tools and favourites for quick access. The interface works across desktop and mobile browsers.','40 aracı kategorilere ayırdım. Öne çıkan araçlar ve favoriler hızlı erişim sağlıyor. Arayüz masaüstü ve mobil tarayıcılara uyum sağlıyor.']],
  ['functional-search',['A keyboard shortcut','Klavye kısayolu'],['Ctrl or Cmd + K opens a searchable palette. Results can be selected with the arrow keys and opened with Enter.','Ctrl veya Cmd + K ile arama paleti açılıyor. Sonuçlar ok tuşlarıyla seçilip Enter ile açılabiliyor.']],
  ['functional-tool',['Files stay on the device','Dosyalar cihazda kalır'],['The image converter accepts multiple files and lets users choose the output format and quality. Processing happens on the device.','Görsel dönüştürücü birden fazla dosya alıyor ve çıktı biçimiyle kaliteyi seçmeye izin veriyor. İşlem cihaz üzerinde gerçekleşiyor.']],
- ['functional-mobile',['Tools on a phone','Telefonda araçlar'],['The mobile tool view keeps categories, favourites and recent tools within reach through the bottom navigation.','Mobil araç ekranındaki alt menü kategorilere, favorilere ve son kullanılan araçlara erişim sağlıyor.']]]},
+ ['functional-phone',['Tools on a phone','Telefonda araçlar'],['The mobile tool view keeps categories, favourites and recent tools within reach through the bottom navigation.','Mobil araç ekranındaki alt menü kategorilere, favorilere ve son kullanılan araçlara erişim sağlıyor.']]]},
  {slug:'portfolio',name:['Personal portfolio','Kişisel portfolyo'],tone:'#452a1c',cover:'portfolio-preview',
  url:'https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/',tech:'HTML, CSS, JavaScript, Three.js, GSAP',
  role:['Interface design, 3D modelling and development','Arayüz tasarımı, 3B modelleme ve geliştirme'],
@@ -35,12 +35,12 @@ function src(file){
  const localized=/^karga-(home|work|team|mobile)$/.test(file)?'-'+lang:
    file==='karga-process'&&lang==='en'?'-en':
    lang==='tr'&&/^(functional-|portfolio-)/.test(file)?'-tr':'';
- return 'assets/'+file+localized+(file.includes('.')?'':'.webp')+(file.startsWith('functional-')?'?v=113':'');
+ return 'assets/'+file+localized+(file.includes('.')?'':'.webp')+(file.startsWith('functional-')?'?v=116':'');
 }
 const pic=(file,title)=>'<img loading="lazy" src="'+src(file)+'" alt="'+tr(title)+'">';
 const art={
  karga:'<img src="assets/karga-acik.webp" alt="">',
- functional:'<img src="assets/functional.svg?v=113" alt="Functional">',
+ functional:'<img src="assets/functional.svg?v=116" alt="Functional">',
  portfolio:'<svg viewBox="0 0 360 148"><use href="#signature-traces"/></svg>'
 };
 function cover(p){
