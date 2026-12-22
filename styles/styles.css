@@ -17,9 +17,18 @@ body { margin: 0; }
   display: grid;
   place-items: center;
   padding: 28px 20px;
+  background: #30251f;
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
-    linear-gradient(180deg, rgb(31 19 15 / 16%), rgb(31 19 15 / 43%)),
+    linear-gradient(180deg, rgb(37 29 25 / 38%), rgb(32 25 22 / 59%)),
     url("../assets/bodie.png") 50% 50% / cover no-repeat;
+  filter: saturate(75%);
 }
 
 .tumbleweeds {
@@ -308,7 +317,7 @@ a.link:focus-visible {
 }
 
 @media (max-aspect-ratio: 3/4) {
-  .page { background-position: 38% center; }
+  .page::before { background-position: center, 38% center; }
 }
 
 @media (max-height: 460px) {
@@ -318,23 +327,33 @@ a.link:focus-visible {
   .link { min-height: 54px; padding-block: 5px; }
 }
 
-.link{--glass-top:#462a1eed;--glass-bottom:#25160ff5;color:#fff8e8}
-.link-detail{color:#f4ddc5;font-size:.94rem;font-weight:500;line-height:1.3}
-.link-list li:first-child .link{min-height:84px;background:linear-gradient(110deg,#e1b380,#c38955);color:#32190d;font-size:1.38rem;font-weight:800;border-color:#ffe9ca}
-.link-list li:first-child .link-detail{color:#351908;font-weight:650}
-.link-list li:first-child .link-icon{background:#392115;color:#ffdfba}
+.link {
+  --glass-top: rgb(78 59 47 / 92%);
+  --glass-bottom: rgb(43 33 28 / 95%);
+  color: #f3e8db;
+  backdrop-filter: blur(12px) saturate(80%);
+}
+.link-detail { color: #d0bcaa; font-size: .94rem; font-weight: 500; line-height: 1.3; }
+.link-icon {
+  color: #e6ceb4;
+  background: radial-gradient(ellipse at 32% 8%, #715643, #49372c 75%);
+  border-color: rgb(226 196 164 / 25%);
+}
+.link-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.link-icon .github-mark { width: 21px; height: 21px; fill: currentColor; stroke: none; }
 .link:focus-visible{outline:3px solid #fff5df;outline-offset:4px;box-shadow:0 0 0 5px #3d1908}
-@media(hover:hover){.link:hover{filter:brightness(1.14)}}
+@media(hover:hover){.link:hover{filter:brightness(1.06)}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.link{transition:translate .22s,filter .22s}.link:hover{translate:0 -1px}}
 @media(max-width:520px){.profile-intro{font-size:.93rem}.page{padding:28px 16px}.link{padding-right:36px}.link-detail{font-size:.9rem}.profile{gap:16px}}
 @media(prefers-reduced-motion:reduce){.link,.link-list li{animation:none!important;transition:none!important}}
-
-.link-list li:last-child .link{background:linear-gradient(115deg,#215854,#183838);border-color:#91bcb1;color:#fffbef}
-.link-list li:last-child .link-detail{color:#d7efea}
-.link-list li:last-child .link-icon{background:#aed3c2;color:#14332f}
-.link-list li:last-child .link{background:#40271a;border-color:#af724b}
-.link-list li:last-child .link-icon{background:#efbb86;color:#25160e}
-.link-list li:last-child .link-detail{color:#f2d6bd}
 
 body,.link,.link-detail{font-family:DMsans,sans-serif}
 .profile-given-name,.profile-surname{font-family:Lora,serif;font-weight:500;letter-spacing:-.035em}
