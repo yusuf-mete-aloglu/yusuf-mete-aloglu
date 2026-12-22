@@ -16,7 +16,5 @@
 
 ---
 
----
-
 - [Links](https://github.com/yusuf-mete-aloglu/links): A personal links and booking page.
 - [Portfolio](https://github.com/yusuf-mete-aloglu/yusuf-mete-aloglu): A personal portfolio of my projects and work.
