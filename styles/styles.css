@@ -17,18 +17,9 @@ body { margin: 0; }
   display: grid;
   place-items: center;
   padding: 28px 20px;
-  background: #30251f;
-}
-
-.page::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   background:
-    linear-gradient(180deg, rgb(37 29 25 / 38%), rgb(32 25 22 / 59%)),
+    linear-gradient(180deg, rgb(31 19 15 / 16%), rgb(31 19 15 / 43%)),
     url("../assets/bodie.png") 50% 50% / cover no-repeat;
-  filter: saturate(75%);
 }
 
 .tumbleweeds {
@@ -317,7 +308,7 @@ a.link:focus-visible {
 }
 
 @media (max-aspect-ratio: 3/4) {
-  .page::before { background-position: center, 38% center; }
+  .page { background-position: 38% center; }
 }
 
 @media (max-height: 460px) {
