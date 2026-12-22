@@ -13,8 +13,3 @@
 <p align="center">
   <a href="https://ymetealoglu.com/">Portfolio</a> · <a href="https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/">LinkedIn</a> · <a href="https://cal.com/yusuf-mete-aloglu-wzncqm/30-dakika">Cal.com</a>
 </p>
-
----
-
-- [Links](https://github.com/yusuf-mete-aloglu/links): A personal links and booking page.
-- [Portfolio](https://github.com/yusuf-mete-aloglu/yusuf-mete-aloglu): A personal portfolio of my projects and work.
