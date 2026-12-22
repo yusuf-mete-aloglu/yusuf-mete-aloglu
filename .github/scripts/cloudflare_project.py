@@ -5,7 +5,7 @@ import re
 import urllib.error
 import urllib.request
 
-DOMAIN = "ymetealoglu.xyz"
+DOMAIN = "ymetealoglu.com"
 
 
 def main():
