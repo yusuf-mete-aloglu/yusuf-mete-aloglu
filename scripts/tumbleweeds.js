@@ -63,6 +63,17 @@ function nextFlight(previous) {
     toY: random(0.09, 0.24), duration: random(7, 14), heading, elapsed: 0 };
 }
 
+function shortEvasion(x, y, direction) {
+  const dx = Math.min(width * 0.1, random(40, 65)) / Math.max(1, width);
+  const dy = Math.min(height * 0.03, random(12, 22)) / Math.max(1, height);
+  return {
+    fromX: x, fromY: y,
+    toX: Math.max(0.02, Math.min(0.98, x + direction * dx)),
+    toY: Math.max(0.06, Math.min(0.28, y + (y < 0.15 ? dy : -dy))),
+    duration: 1.7, heading: direction, elapsed: 0, evading: true,
+  };
+}
+
 function drawVulture(step) {
   if (fallenBird) {
     fallenBird.elapsed += step;
@@ -92,13 +103,13 @@ function drawVulture(step) {
   const easedProgress = progress * 0.28 + smoothProgress * 0.72;
   const turn = easedProgress * Math.PI * 2;
   const glide = Math.sin(progress * Math.PI);
-  const travel = flight.evading ? progress + 0.19 * glide : easedProgress;
+  const travel = flight.evading ? progress + 0.04 * glide : easedProgress;
   const x = orbit
     ? fromX + Math.sin(turn) * orbit * heading
     : fromX + (toX - fromX) * travel;
   const y = orbit
     ? fromY + (1 - Math.cos(turn)) * 0.027
-    : fromY + (toY - fromY) * travel - glide ** 2 * 0.023;
+    : fromY + (toY - fromY) * travel - glide ** 2 * (flight.evading ? 0.008 : 0.023);
   const bank = orbit ? Math.cos(turn) * heading : heading * 0.42;
   if (!vultureImage.naturalWidth) return;
 
@@ -106,17 +117,8 @@ function drawVulture(step) {
   if (escapeCooldown === 0 && x > 0 && x < 1
       && Math.hypot(pointer.x - x * width, pointer.y - y * height) < vultureSize() / 2 + 14) {
     const escapeDirection = x > 0.78 ? -1 : x < 0.22 ? 1 : pointer.x > x * width ? -1 : 1;
-    flight = {
-      fromX: x,
-      fromY: y,
-      toX: Math.max(0.08, Math.min(0.92, x + escapeDirection * random(0.17, 0.27))),
-      toY: y < 0.15 ? random(0.18, 0.25) : random(0.08, 0.13),
-      duration: 3.3,
-      heading: escapeDirection,
-      elapsed: 0,
-      evading: true,
-    };
-    escapeCooldown = 3.7;
+    flight = shortEvasion(x, y, escapeDirection);
+    escapeCooldown = 2.2;
   }
 
   const response = 1 - Math.exp(-5 * step);
@@ -177,19 +179,17 @@ function drawCompanionBirds(step) {
     const progress = elapsed / duration;
     const smooth = progress * progress * (3 - 2 * progress);
     const eased = progress * 0.28 + smooth * 0.72;
-    const travel = bird.flight.evading ? progress + 0.19 * Math.sin(progress * Math.PI) : eased;
+    const travel = bird.flight.evading ? progress + 0.04 * Math.sin(progress * Math.PI) : eased;
     const turn = eased * Math.PI * 2;
     const x = orbit ? fromX + Math.sin(turn) * orbit * heading : fromX + (toX - fromX) * travel;
     const y = orbit ? fromY + (1 - Math.cos(turn)) * 0.027
-      : fromY + (toY - fromY) * travel - Math.sin(progress * Math.PI) ** 2 * 0.023;
+      : fromY + (toY - fromY) * travel - Math.sin(progress * Math.PI) ** 2 * (bird.flight.evading ? 0.008 : 0.023);
     bird.position = { x: x * width, y: y * height };
     if (bird.cooldown === 0 && x > 0 && x < 1
         && Math.hypot(pointer.x - bird.position.x, pointer.y - bird.position.y) < vultureSize() * bird.scale / 2 + 14) {
       const direction = x > 0.78 ? -1 : x < 0.22 ? 1 : pointer.x > bird.position.x ? -1 : 1;
-      bird.flight = { fromX: x, fromY: y, toX: Math.max(0.08, Math.min(0.92, x + direction * random(0.17, 0.27))),
-        toY: y < 0.15 ? random(0.18, 0.25) : random(0.08, 0.13), duration: 3.3,
-        heading: direction, elapsed: 0, evading: true };
-      bird.cooldown = 3.7;
+      bird.flight = shortEvasion(x, y, direction);
+      bird.cooldown = 2.2;
     }
     bird.phase += step * bird.speed;
     if (vultureImage.naturalWidth) {
