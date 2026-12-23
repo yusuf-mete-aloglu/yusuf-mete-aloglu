@@ -52,6 +52,9 @@ body { margin: 0; }
 
 .profile-photo {
   position: relative;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   flex: none;
   width: clamp(70px, 21vw, 100px);
   aspect-ratio: 1;
@@ -76,6 +79,8 @@ body { margin: 0; }
 
 .profile-photo img {
   position: absolute;
+  pointer-events: none;
+  -webkit-user-drag: none;
   /* Center the selfie on the face and keep the top of the hair visible. */
   width: 159%;
   height: auto;
