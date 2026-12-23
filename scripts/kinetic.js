@@ -5,8 +5,7 @@
   const canvas = button.querySelector('canvas');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let time = 0,
-    scroll = 0;
+  let scroll = 0;
   let pointerX = 0,
     pointerY = 0,
     rx = 0,
@@ -69,9 +68,9 @@
       -.65+.11*u+u**3*(.78*s**4-.39*c**5)+.05*u*Math.sin(3*a),c*(1.79+1.95*u)];
   }
   function pose(){
-    return {zoom:1.03, ax:grip.angle.x+.32+rx*.26+.05*Math.cos(time*.65)+displayScroll*.16,
-      ay:grip.angle.y-.52+ry*.54+.18*Math.sin(time*.58)+displayScroll*.63,
-      az:-.14+.05*Math.sin(time*.76)-displayScroll*.18};
+    return {zoom:1.03, ax:grip.angle.x+.32+rx*.26+.05+displayScroll*.16,
+      ay:grip.angle.y-.52+ry*.54+displayScroll*.63,
+      az:-.14-displayScroll*.18};
   }
   const strokes=[document.querySelector('.hero .brim-line path'),document.querySelector('.finale .brim-line path')];
   // The same cubic flourish travels left to right in both scenes.
@@ -81,7 +80,7 @@
     if(phase<=0||phase>=1.55){path.style.opacity=0;return}
     const [u,v]=project(incoming?-1:1);
     const edge=left+u*side,baseline=top+v*side;
-    const start=incoming?-6:edge-3,span=incoming?edge+9:w+6-start;
+    const start=incoming?-24:edge-3,span=incoming?edge+27:w+24-start;
     // With little space beside the rim, turn the flourish up into the sky.
     const lift=Math.max(0,Math.min(1,(105-span)/73));
     const bend=Math.min(62,span*.32+lift*35,h*.09);
@@ -207,7 +206,7 @@
       rim.intensity=3.94-1.36*sun+.36*ry;
       // Render at the enlarged display size, including paused close-ups.
       const level=Math.ceil((p.screenScale||1)*2)/2;
-      const side=Math.min(innerWidth<801?720:1320,Math.ceil(canvas.clientWidth*level*Math.min(2,Math.max(devicePixelRatio,1.55))));
+      const side=Math.min(navigator.deviceMemory<=4?960:1600,Math.ceil(displaySize*level*Math.min(2,Math.max(devicePixelRatio,1.55))));
       if(side && canvas.width!==side) renderer.setSize(side,side,false);
       renderer.setViewport(0,0,canvas.width,canvas.height);
       camera.position.z=p.distance||14.3;
@@ -233,15 +232,8 @@
     frame = 0;
     if (!visible || document.hidden || document.querySelector("main[inert]")) return;
     const dt = Math.min(0.05, (stamp - last) / 1000);
-    if (!paused && dt < 1 / (68)) {
-      request();
-      return;
-    }
     last = stamp;
     if (!paused) {
-      time += dt;
-
-
       rx += (pointerY - rx) * (1 - Math.exp(-dt * 6));
       ry += (pointerX - ry) * (1 - Math.exp(-dt * 6));
       displayScroll += (scroll - displayScroll) * (1 - Math.exp(-dt * 8));
@@ -252,17 +244,19 @@
       p.distance-=displayScroll*2.4;
       render(p);
     }
-    if (!paused && !shot?.idle && scroll<.88) request();
+    const moving=Math.abs(pointerX-ry)+Math.abs(pointerY-rx)+Math.abs(scroll-displayScroll)>.001;
+    if (!paused && moving && !shot?.idle && scroll<.88) request();
   }
   reduced.addEventListener('change',()=>{paused=reduced.matches;request()});
   button.addEventListener('pointermove',event=>{
     if(paused||event.pointerType!=='mouse'||event.buttons)return;
-    const rect=button.getBoundingClientRect();
-    pointerX=(event.clientX-rect.left)*2/rect.width-1;
-    pointerY=(event.clientY-rect.top)*2/rect.height-1;
+    if(!displaySize)return;
+    pointerX=2*(event.clientX-innerWidth/2)/displaySize;
+    pointerY=2*(event.clientY-innerHeight/2)/displaySize;request();
   });
-  button.onpointerleave = () => (pointerX = pointerY = 0);
+  button.onpointerleave = () => {pointerX=pointerY=0;request()};
   const onScroll = () => {
+    if(!visible)return;
     const runway = sequence?.length() || 0;
     scroll = Math.min(1, Math.max(0, (scrollY - runway) / innerHeight));
     if(scroll>.05||button.inert)grip.release();
@@ -274,12 +268,14 @@
   document.addEventListener('close',request,true);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    request();
+    if(visible)onScroll();else grip.release();
   }).observe(button);
+  let displaySize=0;
   function resize() {
+    displaySize=button.clientWidth;
     const size = Math.min(
       innerWidth < 801 ? 840 : 1350,
-      Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 1.8)),
+      Math.round(displaySize * Math.min(devicePixelRatio, 1.8)),
     );
     if (size && canvas.width !== size) {
       canvas.width = canvas.height = size;
