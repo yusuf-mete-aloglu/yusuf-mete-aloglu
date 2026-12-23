@@ -1,6 +1,13 @@
+@font-face {
+  font-family: Gabarito;
+  src: url("../assets/gabarito.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  font-family: DMsans, system-ui, sans-serif;
+  font-family: Gabarito, system-ui, sans-serif;
   color: #fff6e8;
   background: #2a1a13;
 }
@@ -90,13 +97,13 @@ body { margin: 0; }
 
 .profile h1 {
   margin: 0;
-  font: 450 clamp(1.55rem, 5.7vw, 2.15rem)/1.02 Lora, Georgia, serif;
+  font: 550 clamp(1.55rem, 5.7vw, 2.15rem)/1.02 Gabarito, system-ui, sans-serif;
   text-shadow: 0 2px 14px #261810;
 }
 
 .profile-given-name {
   display: block;
-  font-style: italic;
+  font-style: normal;
 }
 
 .profile-surname {
@@ -135,8 +142,8 @@ body { margin: 0; }
     linear-gradient(160deg, var(--glass-top), var(--glass-bottom));
   backdrop-filter: blur(12px) saturate(110%);
   color: inherit;
-  font: 650 1.08rem/1.25 DMsans, system-ui, sans-serif;
-  letter-spacing: 0.018em;
+  font: 550 1.08rem/1.25 Gabarito, system-ui, sans-serif;
+  letter-spacing: -0.025em;
   text-align: left;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -351,5 +358,4 @@ a.link:focus-visible {
 @media(max-width:520px){.profile-intro{font-size:.93rem}.page{padding:28px 16px}.link{padding-right:36px}.link-detail{font-size:.9rem}.profile{gap:16px}}
 @media(prefers-reduced-motion:reduce){.link,.link-list li{animation:none!important;transition:none!important}}
 
-body,.link,.link-detail{font-family:DMsans,sans-serif}
-.profile-given-name,.profile-surname{font-family:Lora,serif;font-weight:500;letter-spacing:-.035em}
+.profile-given-name,.profile-surname{font-family:Gabarito,system-ui,sans-serif;font-weight:550;letter-spacing:-.035em}
