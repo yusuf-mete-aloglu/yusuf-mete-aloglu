@@ -155,7 +155,7 @@ window.addEventListener('hashchange',()=>{
  if(handledURL!==location.href)transition();
 });
 document.addEventListener('visibilitychange',()=>{
- for(const node of all('.brand-band,.type-art')){
+ for(const node of all('.brand-band')){
    const box=node.getBoundingClientRect();
    node.classList.toggle('running',!document.hidden&&box.top<innerHeight&&box.bottom>0);
  }
@@ -205,7 +205,7 @@ const marks=$('.marks');
  const copy=marks.cloneNode(true);copy.setAttribute('aria-hidden','true');marks.after(copy);
 }
 const watch=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('running',e.isIntersecting)));
-for(const el of all('.type-art,.brand-band'))watch.observe(el);
+watch.observe($('.brand-band'));
 gsap.matchMedia().add('(prefers-reduced-motion:no-preference)',()=>{
  document.body.classList.add('motion');
  const transition={trigger:'.brand-band',start:'top 124%',end:'top 56%',scrub:.22};
@@ -221,7 +221,6 @@ gsap.matchMedia().add('(prefers-reduced-motion:no-preference)',()=>{
  gsap.from('.bio p',{opacity:.18,y:16,stagger:.15,scrollTrigger:{trigger:'.bio p',start:'top 100%',end:'top 65%',scrub:.22}});
  gsap.from('.work-grid a',{y:22,opacity:.18,stagger:.1,ease:'sine.inOut',scrollTrigger:{trigger:'.work-grid',start:'top 98%',end:'top 59%',scrub:.2}});
  gsap.fromTo('#projects .stroke',{'--draw':1},{'--draw':0,scrollTrigger:{...transition}});
- gsap.fromTo('.folio-sheet',{rotate:-10,y:22},{rotate:-4,y:0,scrollTrigger:{trigger:'#about',start:'top 95%',end:'center center',scrub:.28}});
  gsap.fromTo('.autograph',{'--ink':1},{'--ink':0,ease:'none',scrollTrigger:{trigger:'.type-art',start:'top 90%',end:'center 53%',scrub:.32}});
  gsap.from('.marks',{opacity:0,y:20,scrollTrigger:{...transition}});
  return ()=>document.body.classList.remove('motion');
@@ -296,13 +295,7 @@ function layout(){
  const surface=sample(Math.max(2,Math.ceil(size/270)));
  if(!surface.length)return;
  ink.clearRect(0,0,w,h);
- const rect=end.getBoundingClientRect(),style=getComputedStyle($('.outro h2'));
- ink.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
- ink.letterSpacing=style.letterSpacing;ink.textAlign='center';ink.textBaseline='middle';
- for(const line of all('.outro span')){
-   const b=line.getBoundingClientRect();
-   ink.fillText(line.textContent,w/2,b.top-rect.top+b.height/2);
- }
+ sampleLettering(ink,end,all('.outro span'));
  const letters=sample(Math.max(2,Math.ceil(w/520)));
  buffer.width=buffer.height=1;
  if(!letters.length)return;
@@ -321,7 +314,7 @@ function paint(t){
  const light=ease((t-.54)/.265);
  end.style.setProperty('--dawn',light);
  end.style.setProperty('--ink-visible',t<.34?1:0);
- end.style.setProperty('--word',ease((t-.795)/.12));
+ end.style.setProperty('--word',ease((t-.86)/.07));
  if((t>.85)!==hadContactText){hadContactText=t>.85;requestAnimationFrame(syncLanguage)}
  const movable=t>.065&&t<.47;
  end.classList.toggle('movable',movable);
@@ -338,12 +331,12 @@ function paint(t){
   ctx.drawImage(still,box.left,box.top,box.side,box.side);
  }
  if(t>.5&&t<.93){
-  ctx.globalAlpha=ease((t-.5)/.105)*(1-ease((t-.805)/.125));
+  ctx.globalAlpha=0.65*ease((t-.5)/.105)*(1-ease((t-.86)/.07));
   const shade=ease((t-.59)/.14);
   ctx.fillStyle='rgb('+[212-173*shade,146-125*shade,87-72*shade].join(',')+')';
   ctx.beginPath();
   for(const d of dots){
-   const f=ease((t-.565-d.delay)/.215),curve=f*(1-f)*4;
+   const f=ease((t-.565-d.delay)/.17),curve=f*(1-f)*4;
    const x=d.a+(d.x-d.a)*f-curve*d.arc*.58,y=d.b+(d.y-d.b)*f+curve*d.arc;
    const r=Math.max(.62,d.r)*(1-.2*f);
    ctx.moveTo(x+r,y);

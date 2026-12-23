@@ -2,6 +2,36 @@
 // Shared by both particle canvases. Keep the backing store bounded on large screens.
 const canvasRatio=(w,h)=>Math.min(devicePixelRatio, navigator.deviceMemory<=4?1.5:2.5,
   Math.sqrt((navigator.deviceMemory<=4?2400000:6000000)/(w*h)));
+// Measure the browser's actual line baselines and advance widths after font loading.
+// These masks only seed the animation. The visible type stays in the DOM.
+function sampleLettering(ctx,container,lines){
+  const probes=Array.from(lines,line=>{
+    const marker=document.createElement('i');
+    marker.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';
+    line.append(marker);
+    return {line,marker};
+  });
+  const origin=container.getBoundingClientRect();
+  ctx.save();
+  ctx.textBaseline='alphabetic';
+  ctx.textAlign='left';
+  for(const {line,marker} of probes){
+    const style=getComputedStyle(line),range=document.createRange();
+    range.selectNodeContents(line.firstChild);
+    const rect=range.getBoundingClientRect();
+    ctx.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+    ctx.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing;
+    const width=ctx.measureText(line.textContent).width;
+    if(!width)continue;
+    ctx.save();
+    ctx.translate(rect.left-origin.left,marker.getBoundingClientRect().top-origin.top);
+    ctx.scale(rect.width/width,1);
+    ctx.fillText(line.textContent,0,0);
+    ctx.restore();
+  }
+  ctx.restore();
+  probes.forEach(({marker})=>marker.remove());
+}
 window.createOpening = function(point){
   const track=document.querySelector('#top'), hero=track.querySelector('.hero');
   const mark=hero.querySelector('.overture svg'), art=hero.querySelector('.sculpture');
@@ -39,14 +69,7 @@ window.createOpening = function(point){
     canvas.width=w*dpr;canvas.height=h*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
     source.width=w;source.height=h;
-    const origin=hero.getBoundingClientRect();
-    brush.textAlign='center';brush.textBaseline='middle';
-    for(const line of hero.querySelectorAll('#title span,.slogan')){
-      const rect=line.getBoundingClientRect(),style=getComputedStyle(line);
-      brush.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
-      brush.letterSpacing=style.letterSpacing==='normal'?'0px':style.letterSpacing;
-      brush.fillText(line.textContent,rect.left-origin.left+rect.width/2,rect.top-origin.top+rect.height/2);
-    }
+    sampleLettering(brush,hero,hero.querySelectorAll('#title span,.slogan'));
     const pixels=brush.getImageData(0,0,w,h).data;
     let seed=107;
     const rand=()=> (seed=seed*16807%2147483647)/2147483647;
@@ -54,7 +77,7 @@ window.createOpening = function(point){
     const step=Math.max(2,Math.ceil(Math.min(w,h)/(navigator.deviceMemory<=4?190:260)));
     for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
       if(pixels[(y*w+x)*4+3]<80)continue;
-      const angle=rand()*Math.PI*2,r=Math.min(w,h)*(.005+.025*rand());
+      const angle=rand()*Math.PI*2,r=Math.min(w,h)*(.003+.011*rand());
       samples.push({x,y,u:Math.cos(angle)*r,v:Math.sin(angle)*r,
         delay:rand()*.045+x/w*.075, radius:Math.min(1.65,step*(.24+rand()*.19)),index:rand()});
     }
@@ -101,15 +124,15 @@ window.createOpening = function(point){
     wake();
     last=t;
     track.style.setProperty('--day',1-ease(.005,.184,t));
-    track.style.setProperty('--light',ease(.46,.73,t));
+    track.style.setProperty('--light',ease(.415,.575,t));
     track.style.setProperty('--line-ready',t>.82?'1':'0');
     
     track.style.setProperty('--ink-out',ease(0,.24,t));
     track.style.setProperty('--fade',1-ease(.24,.34,t));
-    const dissolve=1-ease(.302,.394,t);
+    const dissolve=1-ease(.386,.432,t);
     track.style.setProperty('--name',ease(.098,.226,t)*(.74+.26*settle)*dissolve);
     track.style.setProperty('--tag',ease(.147,.24,t)*(.42+.58*settle)*dissolve);
-    track.style.setProperty('--metal',ease(.49,.675,t));
+    track.style.setProperty('--metal',ease(.432,.556,t));
 
     document.body.classList.toggle('at-start',!!run && t<.22);
     art.inert=t<.59;
@@ -124,7 +147,7 @@ window.createOpening = function(point){
     sample();update();wake();
   }
   new ResizeObserver(measure).observe(hero);
-  new MutationObserver(sample).observe(hero.querySelector('.slogan'),{childList:true});
+  new MutationObserver(sample).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.fonts.ready.then(measure);
   reduced.addEventListener('change',measure);
   window.addEventListener('scroll',()=>{if(run&&!frame&&(lastExit!==1||scrollY<=run+h))frame=requestAnimationFrame(update)},{passive:true});
@@ -138,11 +161,11 @@ window.createOpening = function(point){
     p.distance=14.4+2.1*drift;
     p.light=1-drift;
     p.line={left:(w-side)/2,top:(h-side)/2,side,w,h,phase:(t-.827)/.166};
-    const particles=run&&t>.302&&t<.7;
+    const particles=run&&t>.386&&t<.562;
     if(!canvas.hidden||particles)ctx.clearRect(0,0,w,h);
     canvas.hidden=!particles;
     if(particles){
-      ctx.globalAlpha=ease(.302,.384,t)*(1-ease(.555,.7,t));
+      ctx.globalAlpha=0.46*ease(.386,.432,t)*(1-ease(.465,.562,t));
       const {sin,cos}=Math,ca=cos(p.az),sa=sin(p.az),cb=cos(p.ay),sb=sin(p.ay),cc=cos(p.ax),sc=sin(p.ax);
       const focal=side*p.zoom/(2*Math.tan(33*Math.PI/360));
       ctx.beginPath();
@@ -150,7 +173,7 @@ window.createOpening = function(point){
       const stride=surface.length/samples.length;
       for(let i=0;i<samples.length;i++){
         const dot=samples[i];
-        const k=ease(.346+dot.delay*.68,.536+dot.delay*.68,t),burst=4*k*(1-k);
+        const k=ease(.432+dot.delay*.15,.525+dot.delay*.22,t),burst=4*k*(1-k);
         const [x,y,z]=surface[Math.floor((i+dot.index)*stride)]||point(dot.index*6.28,dot.delay*6);
         const u=x*ca-y*sa,v=x*sa+y*ca,d=z*cb-u*sb;
         const f=focal/(p.distance-p.zoom*(d*cc+v*sc));
@@ -163,6 +186,6 @@ window.createOpening = function(point){
       ctx.fill();
     }
     ctx.globalAlpha=1;
-    return {visible:t>.49,idle:t<=.49};
+    return {visible:t>.432,idle:t<=.432};
   }};
 };
