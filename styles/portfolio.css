@@ -148,7 +148,7 @@ nav{font-size:14px;gap:4vw}
 .bridge .stroke{position:absolute;bottom:7%;height:21svh}
 .brand-band{padding:7vh 0;background:linear-gradient(color-mix(in srgb,#25160e calc(var(--wash,1)*100%),var(--paper)),#25160e)}
 .specimen{position:relative;isolation:isolate;container-type:inline-size}
-.draft,.tracing{background-image:linear-gradient(#bc834226 1px,transparent 1px),linear-gradient(90deg,#bc834226 1px,transparent 1px);background-size:6cqw 6cqw}
+.tracing{background-image:linear-gradient(#bc834226 1px,transparent 1px),linear-gradient(90deg,#bc834226 1px,transparent 1px);background-size:6cqw 6cqw}
 .tracing svg{translate:0 -8%}
 .frames{position:absolute;bottom:14%;width:72%;display:flex;justify-content:space-between;background:#79583d;height:1px}
 .frames i{width:1.6cqw;height:1.6cqw;rotate:45deg;translate:0 -50%;background:#ffce91}
@@ -313,8 +313,6 @@ main{position:relative}
 /* Personal stationery on a leather desk */
 
 /* Real project views */
-.specimen.draft{background:#111f32}
-.specimen.draft .board{object-position:center top}
 .development{background:#10201f}
 .palette{position:absolute;inset:13% 9%;overflow:hidden;border-radius:12px}
 .palette img{position:absolute;top:0;left:0;object-position:50% 8%;width:100%;height:100%;transform:scale(1.84);transform-origin:50% 8%}
@@ -365,9 +363,6 @@ body.reading{overflow:hidden}
 .marks>img:nth-of-type(-n+2){width:clamp(92px,8.35vw,130px)}
 .marks .crow{width:clamp(156px,13vw,205px);padding:clamp(12px,1.12vw,18px) clamp(16px,1.55vw,24px)}
 .marks img:nth-of-type(3){width:clamp(94px,8.65vw,134px)}
-.specimen.draft .board{object-position:center 22%}
-.specimen.draft{background:#182028}
-.specimen.draft .monitor-art{display:block;width:100%;height:100%;stroke:none;stroke-dasharray:none;stroke-dashoffset:0;transform-origin:center}
 .testing{background:radial-gradient(ellipse at 50% 15%,#556b7f,#182638 90%)}
 .testing .desktop{top:8%;left:4%;width:76%;border:2px solid #0c1521}
 .testing .phone{right:4%;top:17%;width:25%;border:3px solid #060c14;border-radius:2.6cqw;box-shadow:0 2cqw 6cqw #050c1980}
@@ -417,4 +412,12 @@ body.reading{overflow:hidden}
  #about p{font-size:18px}
  #about p+p{margin-top:24px}
  .type-art{position:relative;top:0;width:44vw}
+}
+
+.specimen.draft{container-type:size;background:#1c110c}
+.specimen.draft .monitor-art{display:block;position:absolute;inset:0;object-fit:cover;transform-origin:center}
+/* Keep the stand and bezel in frame on wide, short viewports. */
+@container (aspect-ratio > 1.7) or (aspect-ratio < 1){
+ .specimen.draft .monitor-art{object-fit:contain}
+ .specimen.draft::before{content:"";position:absolute;inset:-10%;background:url(../assets/karga-studio-en.png) center/cover;filter:blur(18px)}
 }
