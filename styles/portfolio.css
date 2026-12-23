@@ -335,6 +335,7 @@ body.reading{overflow:hidden}
 #reader{position:fixed;inset:0;width:100%;max-width:none;overflow-y:auto;overscroll-behavior:contain;background:var(--night);padding-inline:max(6.5%,(100vw - 1520px)/2);z-index:6}
 #reader>p{line-height:1.55;text-wrap:pretty}
 #reader section img{aspect-ratio:auto 1.55}
+#reader section img[src*="assets/functional-phone"]{width:min(100%,80vh);aspect-ratio:1;margin-inline:auto;background:transparent}
 #reader h4{line-height:1.08}
 @keyframes art-arrive{from{transform:translateY(-6vh) scale(1.045);opacity:0}to{transform:none;opacity:1}}
 .offscreen-art::view-transition-new(project-art){animation:art-arrive .72s .15s both cubic-bezier(.2,.75,.3,1)}
