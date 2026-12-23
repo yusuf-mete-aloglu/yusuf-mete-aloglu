@@ -41,12 +41,12 @@ window.createOpening = function(point){
   const lengths=paths.map(p=>p.getTotalLength()), total=lengths.reduce((a,b)=>a+b);
   let delay=0;
   if(!reduced.matches) paths.forEach((path,i)=>{
-    const duration=(innerWidth<761?1390:2440)*lengths[i]/total;
+    const duration=(innerWidth<761?1600:2800)*lengths[i]/total;
     path.style.strokeDasharray='1';
     path.animate([{strokeDashoffset:1,opacity:0},{strokeDashoffset:.985,opacity:1,offset:.015},{strokeDashoffset:0,opacity:1}],{
-      duration, delay, fill:'both', easing:['ease-in-out','cubic-bezier(.2,.08,.45,1)','ease-out','cubic-bezier(.28,.05,.64,.98)','ease-in-out','ease-out','cubic-bezier(.14,.56,.31,1)'][i]
+      duration, delay, fill:'both', easing:['ease-in-out','cubic-bezier(.14,.56,.31,1)','cubic-bezier(.28,.05,.64,.98)','ease-out'][i]
     });
-    delay+=duration+12;
+    delay+=duration+(i===1?35:12);
   });
   const started=performance.now();
   let skipped=false,finished=!!location.hash;
