@@ -210,6 +210,16 @@ header.wrap{position:absolute;z-index:7;inset:16px 0 auto;width:fit-content;tran
 .art-transition:not(.art-return)::view-transition-group(project-art){animation-delay:.17s;animation-fill-mode:both}
 
 ::view-transition-image-pair(project-art){overflow:hidden;border-radius:14px;isolation:isolate}
+
+/* Section navigation */
+.navigation-curtain{position:fixed;inset:0;z-index:10000;overflow:hidden;isolation:isolate;cursor:progress}
+.curtain-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--columns),1fr);grid-template-rows:repeat(var(--rows),1fr)}
+.curtain-grid i{display:block;background:#21150f;border:1px solid #2d1d14;will-change:transform}
+.curtain-caption{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:#f4e5d0;pointer-events:none;opacity:0}
+.curtain-caption span{font:550 10px/1 Gabarito,system-ui,sans-serif;letter-spacing:.22em;color:#dca16b}
+.curtain-caption strong{font:550 clamp(26px,4vw,58px)/1.05 Gabarito,system-ui,sans-serif;letter-spacing:-.045em}
+.curtain-caption:after{content:"";width:52px;height:1px;margin-top:6px;background:#c78b5b}
+@media(prefers-reduced-motion:reduce){.navigation-curtain{display:none}}
 #reader>p{max-width:54ch}
 
 /* Scroll and drag share this belt. */

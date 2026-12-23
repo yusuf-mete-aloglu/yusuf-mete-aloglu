@@ -184,6 +184,16 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ const section=reader.hidden&&!a.classList.contains('skip')&&['top','projects','about','method','contact'].includes(a.hash.slice(1));
+ if(section&&window.navigateWithCurtain){
+   e.preventDefault();
+   window.navigateWithCurtain(a.textContent.trim(),()=>{
+     if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+     handledURL=location.href;
+     route();
+   });
+   return;
+ }
  e.preventDefault();
  if(!reader.hidden&&a.hash==='#projects')return returnToList();
  if(a.closest('.work-grid')){

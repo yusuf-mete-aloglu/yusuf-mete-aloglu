@@ -1,0 +1,26 @@
+@font-face{font-family:Gabarito;src:url('/assets/gabarito.woff2') format('woff2');font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;font-family:Gabarito,system-ui,sans-serif;background:#21150f;color:#f4e5d0}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 70% 35%,#432a1b,#21150f 65%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #efb57e;outline-offset:4px}
+.lost-header{display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,4vw,60px) clamp(20px,6vw,100px)}
+.lost-brand{font-size:clamp(16px,1.5vw,22px);font-weight:600;letter-spacing:-.035em}
+.lost-language{display:flex;gap:3px;padding:3px;border:1px solid #69452e;border-radius:30px}
+.lost-language button{border:0;background:transparent;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:650}
+.lost-language button[aria-pressed=true]{background:#e2ad79;color:#25170e}
+.lost{width:min(1400px,100%);margin:0 auto;min-height:75svh;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,100px);align-items:center;padding:24px clamp(20px,6vw,100px) 70px}
+.lost-eyebrow{display:flex;align-items:center;gap:12px;color:#e0a46e;font-size:14px;font-weight:600;letter-spacing:.15em}
+.lost-eyebrow span{width:36px;height:1px;background:currentColor}
+h1{font-size:clamp(48px,7vw,112px);font-weight:550;line-height:.98;letter-spacing:-.055em;margin:20px 0}
+.lost-description{max-width:38ch;color:#d3bda6;font-size:clamp(17px,1.5vw,23px);line-height:1.5}
+.lost-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.lost-actions a{border:1px solid #78543a;border-radius:40px;padding:12px 20px;font-weight:600;transition:background .2s,color .2s}
+.lost-actions a:first-child{background:#e2ad79;color:#25170e;border-color:#e2ad79}
+.lost-actions a:hover{background:#f4d1a8;color:#25170e}
+.lost-landscape{position:relative;overflow:hidden;border:1px solid #69452e;border-radius:14px;background:#312018}
+.lost-landscape svg{display:block;width:100%;height:auto}
+.lost-landscape span{position:absolute;right:16px;bottom:13px;color:#d5a67c;font-size:10px;letter-spacing:.15em}
+@media(prefers-reduced-motion:no-preference){.trail{stroke-dasharray:400;animation:trail 1.4s ease-out both}@keyframes trail{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}}
+@media(max-width:760px){.lost{grid-template-columns:1fr;min-height:auto;padding-bottom:36px}.lost-landscape{grid-row:1}.lost-header{padding-block:18px}}
