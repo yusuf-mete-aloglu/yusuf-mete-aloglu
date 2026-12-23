@@ -397,21 +397,19 @@ body.reading{overflow:hidden}
 .rail p,.bio p{line-height:1.58}
 @media(min-width:761px){.rail article{grid-template-columns:minmax(0,.87fr) minmax(0,1fr)}}
 
-/* Editorial biography */
-#about .bio{display:block;position:relative;padding-top:3.8vw;border-top:1px solid #613b2759}
-#about .bio>div{display:grid;grid-template-columns:1fr 1.26fr;gap:1.6em 6vw}
-#about h2{grid-row:1/3;font-size:clamp(54px,8.4vw,168px);font-weight:540;letter-spacing:-.053em;margin:0}
-#about p{grid-column:2;margin:0;max-width:35ch;font-size:clamp(19px,1.63vw,30px);line-height:1.48;letter-spacing:-.014em;color:#554436}
+/* Biography heading and signature share a column. */
+#about .bio{display:grid;grid-template-columns:1fr 1.26fr;gap:6vw;align-items:start;position:relative;padding-top:3.8vw;border-top:1px solid #613b2759}
+#about h2{font-size:clamp(54px,8.4vw,168px);font-weight:540;letter-spacing:-.053em;margin:0}
+#about .bio-copy{display:grid;gap:1.6em}
+#about p{margin:0;max-width:35ch;font-size:clamp(19px,1.63vw,30px);line-height:1.48;letter-spacing:-.014em;color:#554436}
 #about p:first-of-type{font-size:clamp(26px,2.67vw,54px);line-height:1.16;letter-spacing:-.035em;max-width:26ch;color:#29190f}
-.type-art{position:absolute;left:0;top:13.6vw;width:17vw}
+.type-art{position:relative;width:min(80%,340px);margin:clamp(18px,2vw,42px) 0 0}
 .autograph{display:block;width:100%;color:#92522d;stroke-dasharray:1;stroke-dashoffset:var(--ink,0)}
 @media(max-width:760px){
- #about .bio{padding-top:32px;display:flex;align-items:flex-start;flex-direction:column-reverse;gap:32px}
- #about .bio>div{display:block}
- #about h2{margin-bottom:32px}
+ #about .bio{padding-top:32px;grid-template-columns:1fr;gap:32px}
  #about p{font-size:18px}
- #about p+p{margin-top:24px}
- .type-art{position:relative;top:0;width:44vw}
+ #about .bio-copy{gap:24px}
+ .type-art{width:min(65%,260px);margin-top:16px}
 }
 
 .specimen.draft{container-type:size;background:#1c110c}

@@ -32,6 +32,7 @@ let lang='en';
 try{if(localStorage.getItem('yma-language-choice')==='tr')lang='tr'}catch{}
 const tr=pair=>pair[lang==='tr'?1:0];
 function src(file){
+ if(file==="karga-home" && lang==="en")return "assets/karga-home-live-en.webp";
  const localized=/^karga-(home|work|team|mobile)$/.test(file)?'-'+lang:
    file==='karga-process'&&lang==='en'?'-en':
    lang==='tr'&&/^(functional-|portfolio-)/.test(file)?'-tr':'';
