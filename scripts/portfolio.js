@@ -52,7 +52,10 @@ function localize(){
    el.dataset.tr??=el.textContent;
    el.textContent=el.dataset[lang];
  }
- for(const image of all('[data-screen]'))image.src=src(image.dataset.screen);
+ for(const image of all('[data-screen]')){
+   if(image instanceof SVGElement)image.setAttribute('href',src(image.dataset.screen));
+   else image.src=src(image.dataset.screen);
+ }
  all('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
  $('.work-grid').innerHTML=projects.map(p=>`<a href="#works/${p.slug}" style="--tone:${p.tone}">${cover(p)}<h3>${tr(p.name)}</h3></a>`).join('');
 }
@@ -249,9 +252,9 @@ gsap.matchMedia().add('(min-width:761px) and (prefers-reduced-motion:no-preferen
  .to('.sequence',{backgroundColor:'#41251b',duration:.26,ease:'sine.inOut'},1.775)
  .set('.sequence',{color:'#f3e6d1'},1.905)
  .to('.sequence',{backgroundColor:'#140e0b',duration:.75},3.25)
- .fromTo('.board',{scale:1.02},{scale:1.085,duration:.93,ease:'sine.inOut'},0)
+ .fromTo('.draft .monitor-art',{scale:1},{scale:1.045,duration:.93,ease:'sine.inOut'},0)
  .from('.frames b',{scaleX:0,duration:.85},1)
- .from('.specimen svg',{'--pen':1,duration:.82},1)
+ .from('.tracing svg',{'--pen':1,duration:.82},1)
  .to('.development>img',{scale:1.04,opacity:0,duration:.18},2.17)
  .from('.palette',{y:16,scale:.98,opacity:0,duration:.23},2.36)
  .from('.desktop',{x:22,scale:1.11,duration:.64},3)

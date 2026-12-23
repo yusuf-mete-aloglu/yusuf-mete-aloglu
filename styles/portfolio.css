@@ -366,6 +366,8 @@ body.reading{overflow:hidden}
 .marks .crow{width:clamp(156px,13vw,205px);padding:clamp(12px,1.12vw,18px) clamp(16px,1.55vw,24px)}
 .marks img:nth-of-type(3){width:clamp(94px,8.65vw,134px)}
 .specimen.draft .board{object-position:center 22%}
+.specimen.draft{background:#182028}
+.specimen.draft .monitor-art{display:block;width:100%;height:100%;stroke:none;stroke-dasharray:none;stroke-dashoffset:0;transform-origin:center}
 .testing{background:radial-gradient(ellipse at 50% 15%,#556b7f,#182638 90%)}
 .testing .desktop{top:8%;left:4%;width:76%;border:2px solid #0c1521}
 .testing .phone{right:4%;top:17%;width:25%;border:3px solid #060c14;border-radius:2.6cqw;box-shadow:0 2cqw 6cqw #050c1980}
