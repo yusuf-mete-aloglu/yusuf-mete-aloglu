@@ -1,3 +1,7 @@
+const profilePhoto = document.querySelector(".profile-photo");
+profilePhoto.addEventListener("contextmenu", event => event.preventDefault());
+profilePhoto.addEventListener("dragstart", event => event.preventDefault());
+
 const linkUrls = {
   linkedin: "https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/",
   instagram: "https://www.instagram.com/yusuf.mt_/?hl=en",
