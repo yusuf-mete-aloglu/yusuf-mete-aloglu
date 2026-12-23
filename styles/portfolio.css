@@ -24,7 +24,7 @@ nav{display:flex;gap:3vw;font-size:16px;flex-wrap:wrap}
 .overture,.formation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .overture{display:grid;place-items:center;z-index:2}
 svg:not(.library){fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.overture svg{width:min(60vw,625px);color:var(--accent);transform:translateY(calc(var(--ink-out,0)* -30svh)) scale(calc(1 - var(--ink-out,0)*.69));opacity:var(--fade,1)}
+.overture svg{width:min(60vw,625px);color:var(--accent);transform:translateY(calc(var(--ink-out,0)* -30svh)) scale(calc(1 - var(--ink-out,0)*.5));opacity:var(--fade,1)}
 .sculpture{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(98vw,110svh);aspect-ratio:1;touch-action:pan-y;cursor:grab;opacity:calc(var(--metal,0)*(1 - var(--exit,0)))}
 .sculpture canvas{width:100%;height:100%}
 .stage.wrap{width:100%}
@@ -107,7 +107,7 @@ nav{font-size:14px;gap:4vw}
 
 #projects .stroke{height:18vw;min-height:115px}
 #reader section img{background:var(--tone)}
-@media(max-width:760px){.overture svg{transform:translateY(calc(var(--ink-out,0)* -21svh)) scale(calc(1 - var(--ink-out,0)*.55))}}
+@media(max-width:760px){.overture svg{transform:translateY(calc(var(--ink-out,0)* -21svh)) scale(calc(1 - var(--ink-out,0)*.5))}}
 @media(prefers-reduced-motion:reduce){.hero{height:auto;min-height:90svh}}
 .brand-band{isolation:isolate}
 .at-start header:focus-within{opacity:1;pointer-events:auto}
