@@ -64,13 +64,13 @@ function nextFlight(previous) {
 }
 
 function shortEvasion(x, y, direction) {
-  const dx = Math.min(width * 0.1, random(40, 65)) / Math.max(1, width);
-  const dy = Math.min(height * 0.03, random(12, 22)) / Math.max(1, height);
+  const dx = Math.min(width * 0.12, random(48, 78)) / Math.max(1, width);
+  const dy = Math.min(height * 0.04, random(16, 28)) / Math.max(1, height);
   return {
     fromX: x, fromY: y,
     toX: Math.max(0.02, Math.min(0.98, x + direction * dx)),
     toY: Math.max(0.06, Math.min(0.28, y + (y < 0.15 ? dy : -dy))),
-    duration: 1.7, heading: direction, elapsed: 0, evading: true,
+    duration: 1.8, heading: direction, elapsed: 0, evading: true,
   };
 }
 
@@ -110,7 +110,7 @@ function drawVulture(step) {
   const y = orbit
     ? fromY + (1 - Math.cos(turn)) * 0.027
     : fromY + (toY - fromY) * travel - glide ** 2 * (flight.evading ? 0.008 : 0.023);
-  const bank = orbit ? Math.cos(turn) * heading : heading * 0.42;
+  const bank = orbit ? Math.cos(turn) * heading : heading * (flight.evading ? 0.95 : 0.42);
   if (!vultureImage.naturalWidth) return;
 
   birdPosition = { x: x * width, y: y * height };
@@ -118,7 +118,7 @@ function drawVulture(step) {
       && Math.hypot(pointer.x - x * width, pointer.y - y * height) < vultureSize() / 2 + 14) {
     const escapeDirection = x > 0.78 ? -1 : x < 0.22 ? 1 : pointer.x > x * width ? -1 : 1;
     flight = shortEvasion(x, y, escapeDirection);
-    escapeCooldown = 2.2;
+    escapeCooldown = 2.4;
   }
 
   const response = 1 - Math.exp(-5 * step);
@@ -189,11 +189,12 @@ function drawCompanionBirds(step) {
         && Math.hypot(pointer.x - bird.position.x, pointer.y - bird.position.y) < vultureSize() * bird.scale / 2 + 14) {
       const direction = x > 0.78 ? -1 : x < 0.22 ? 1 : pointer.x > bird.position.x ? -1 : 1;
       bird.flight = shortEvasion(x, y, direction);
-      bird.cooldown = 2.2;
+      bird.cooldown = 2.4;
     }
-    bird.phase += step * bird.speed;
+    bird.phase += step * bird.speed * (bird.flight.evading ? 1.45 : 1);
     if (vultureImage.naturalWidth) {
-      paintVulture(x * width, y * height, heading * 0.1, 1, Math.sin(bird.phase) * 0.64,
+      paintVulture(x * width, y * height, heading * (bird.flight.evading ? 0.32 : 0.1), 1,
+        Math.sin(bird.phase) * (bird.flight.evading ? 0.95 : 0.64),
         vultureSize() * bird.scale, bird.opacity, 10);
     }
   }

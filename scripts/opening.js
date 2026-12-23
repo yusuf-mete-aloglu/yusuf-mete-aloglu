@@ -117,8 +117,9 @@ window.createOpening = function(point){
     const dt=Math.min(50,Math.max(1,now-stamp));
     stamp=now;
     const gap=target-last;
-    const t=!finished||last<0||target<.04||Math.abs(gap)<.00035||scrollY>run+24?target:
-      target-Math.sign(gap)*Math.min(.085,Math.abs(gap))*Math.exp(-dt/112);
+    // A large wheel delta must still travel through every transition phase.
+    const t=!finished||last<0||reduced.matches||Math.abs(gap)<.0002?target:
+      last+gap*(1-Math.exp(-dt/105));
     if(last===t&&settle===oldSettle)return;
     if(t!==target&&!frame)frame=requestAnimationFrame(update);
     wake();
@@ -129,7 +130,7 @@ window.createOpening = function(point){
     
     track.style.setProperty('--ink-out',ease(0,.24,t));
     track.style.setProperty('--fade',1-ease(.24,.34,t));
-    const dissolve=1-ease(.386,.432,t);
+    const dissolve=1-ease(.386,.444,t);
     track.style.setProperty('--name',ease(.098,.226,t)*(.74+.26*settle)*dissolve);
     track.style.setProperty('--tag',ease(.147,.24,t)*(.42+.58*settle)*dissolve);
     track.style.setProperty('--metal',ease(.432,.556,t));
@@ -165,7 +166,7 @@ window.createOpening = function(point){
     if(!canvas.hidden||particles)ctx.clearRect(0,0,w,h);
     canvas.hidden=!particles;
     if(particles){
-      ctx.globalAlpha=0.46*ease(.386,.432,t)*(1-ease(.465,.562,t));
+      ctx.globalAlpha=0.58*ease(.386,.432,t)*(1-ease(.475,.575,t));
       const {sin,cos}=Math,ca=cos(p.az),sa=sin(p.az),cb=cos(p.ay),sb=sin(p.ay),cc=cos(p.ax),sc=sin(p.ax);
       const focal=side*p.zoom/(2*Math.tan(33*Math.PI/360));
       ctx.beginPath();
@@ -173,7 +174,7 @@ window.createOpening = function(point){
       const stride=surface.length/samples.length;
       for(let i=0;i<samples.length;i++){
         const dot=samples[i];
-        const k=ease(.432+dot.delay*.15,.525+dot.delay*.22,t),burst=4*k*(1-k);
+        const k=ease(.420+dot.delay*.15,.525+dot.delay*.22,t),burst=4*k*(1-k);
         const [x,y,z]=surface[Math.floor((i+dot.index)*stride)]||point(dot.index*6.28,dot.delay*6);
         const u=x*ca-y*sa,v=x*sa+y*ca,d=z*cb-u*sb;
         const f=focal/(p.distance-p.zoom*(d*cc+v*sc));
