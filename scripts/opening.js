@@ -74,12 +74,12 @@ window.createOpening = function(point){
     let seed=107;
     const rand=()=> (seed=seed*16807%2147483647)/2147483647;
     samples=[];
-    const step=Math.max(2,Math.ceil(Math.min(w,h)/(navigator.deviceMemory<=4?190:260)));
+    const step=Math.max(2,Math.ceil(Math.min(w,h)/(navigator.deviceMemory<=4?225:320)));
     for(let y=0;y<h;y+=step)for(let x=0;x<w;x+=step){
       if(pixels[(y*w+x)*4+3]<80)continue;
-      const angle=rand()*Math.PI*2,r=Math.min(w,h)*(.003+.011*rand());
+      const angle=rand()*Math.PI*2,r=Math.min(w,h)*(.01+.035*rand());
       samples.push({x,y,u:Math.cos(angle)*r,v:Math.sin(angle)*r,
-        delay:rand()*.045+x/w*.075, radius:Math.min(1.65,step*(.24+rand()*.19)),index:rand()});
+        delay:rand()*.045+x/w*.075, radius:Math.min(1.65,step*(.29+rand()*.19)),index:rand()});
     }
     // The camera faces the -Z side at assembly. Keep neighbouring letters
     // moving to neighbouring regions instead of crossing through the centre.
@@ -130,13 +130,13 @@ window.createOpening = function(point){
     
     track.style.setProperty('--ink-out',ease(0,.24,t));
     track.style.setProperty('--fade',1-ease(.24,.34,t));
-    const dissolve=1-ease(.386,.444,t);
+    const dissolve=1-ease(.365,.45,t);
     track.style.setProperty('--name',ease(.098,.226,t)*(.74+.26*settle)*dissolve);
     track.style.setProperty('--tag',ease(.147,.24,t)*(.42+.58*settle)*dissolve);
-    track.style.setProperty('--metal',ease(.432,.556,t));
+    track.style.setProperty('--metal',ease(.50,.65,t));
 
     document.body.classList.toggle('at-start',!!run && t<.22);
-    art.inert=t<.59;
+    art.inert=t<.68;
 
   }
   function measure(){
@@ -155,18 +155,18 @@ window.createOpening = function(point){
   measure();
   return {surface,connect(fn){surface.sort((a,b)=>b[2]-a[2]);wake=fn},length:()=>run,draw(p){
     const t=run?last:1;
-    const drift=1-ease(.51,1,t);
+    const drift=1-ease(.46,.90,t);
     p.ay+=.78-1.85*drift;
     p.ax+=.18*drift-.14*(1-drift);
     p.az+=.12*(1-drift);
     p.distance=14.4+2.1*drift;
     p.light=1-drift;
     p.line={left:(w-side)/2,top:(h-side)/2,side,w,h,phase:(t-.827)/.166};
-    const particles=run&&t>.386&&t<.562;
+    const particles=run&&t>.365&&t<.67;
     if(!canvas.hidden||particles)ctx.clearRect(0,0,w,h);
     canvas.hidden=!particles;
     if(particles){
-      ctx.globalAlpha=0.58*ease(.386,.432,t)*(1-ease(.475,.575,t));
+      ctx.globalAlpha=0.72*ease(.365,.435,t)*(1-ease(.55,.67,t));
       const {sin,cos}=Math,ca=cos(p.az),sa=sin(p.az),cb=cos(p.ay),sb=sin(p.ay),cc=cos(p.ax),sc=sin(p.ax);
       const focal=side*p.zoom/(2*Math.tan(33*Math.PI/360));
       ctx.beginPath();
@@ -174,7 +174,7 @@ window.createOpening = function(point){
       const stride=surface.length/samples.length;
       for(let i=0;i<samples.length;i++){
         const dot=samples[i];
-        const k=ease(.420+dot.delay*.15,.525+dot.delay*.22,t),burst=4*k*(1-k);
+        const k=ease(.38+dot.delay*.22,.585+dot.delay*.22,t),burst=4*k*(1-k);
         const [x,y,z]=surface[Math.floor((i+dot.index)*stride)]||point(dot.index*6.28,dot.delay*6);
         const u=x*ca-y*sa,v=x*sa+y*ca,d=z*cb-u*sb;
         const f=focal/(p.distance-p.zoom*(d*cc+v*sc));
@@ -187,6 +187,6 @@ window.createOpening = function(point){
       ctx.fill();
     }
     ctx.globalAlpha=1;
-    return {visible:t>.432,idle:t<=.432};
+    return {visible:t>.49,idle:t<=.49};
   }};
 };
