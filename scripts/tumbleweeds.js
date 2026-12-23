@@ -1,6 +1,8 @@
 const canvas = document.querySelector(".tumbleweeds");
 const context = canvas.getContext("2d");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const mobileBirds = matchMedia("(max-width: 767px)");
+const companionFlights = [];
 const weeds = [];
 const fragments = [];
 const pointer = { x: Infinity, y: Infinity };
@@ -132,16 +134,14 @@ function vultureSize() {
   return Math.min(42, Math.max(26, width * 0.031));
 }
 
-function paintVulture(x, y, angle, stretch, flap) {
-  const size = vultureSize();
+function paintVulture(x, y, angle, stretch, flap, size = vultureSize(), opacity = 0.67, slices = 24) {
   const imageHeight = size * (343 / 531);
 
   context.save();
   context.translate(x, y);
   context.rotate(angle);
   context.scale(stretch, 1);
-  context.globalAlpha = 0.67;
-  const slices = 24;
+  context.globalAlpha = opacity;
   for (let index = 0; index < slices; index++) {
     const start = index / slices;
     const distanceFromBody = Math.abs((index + 0.5) / slices - 0.48) * 2;
@@ -150,6 +150,30 @@ function paintVulture(x, y, angle, stretch, flap) {
       size * (start - 0.5), -imageHeight / 2 + flex, size / slices, imageHeight);
   }
   context.restore();
+}
+
+function drawCompanionBirds(step) {
+  for (const bird of companionFlights) {
+    bird.flight.elapsed += step * 0.56;
+    if (bird.flight.elapsed >= bird.flight.duration) {
+      const remaining = bird.flight.elapsed - bird.flight.duration;
+      bird.flight = nextFlight(bird.flight);
+      bird.flight.elapsed = remaining;
+    }
+    const { fromX, fromY, toX, toY, orbit, heading, elapsed, duration } = bird.flight;
+    const progress = elapsed / duration;
+    const smooth = progress * progress * (3 - 2 * progress);
+    const travel = progress * 0.28 + smooth * 0.72;
+    const turn = travel * Math.PI * 2;
+    const x = orbit ? fromX + Math.sin(turn) * orbit * heading : fromX + (toX - fromX) * travel;
+    const y = orbit ? fromY + (1 - Math.cos(turn)) * 0.027
+      : fromY + (toY - fromY) * travel - Math.sin(progress * Math.PI) ** 2 * 0.023;
+    bird.phase += step * bird.speed;
+    if (vultureImage.naturalWidth) {
+      paintVulture(x * width, y * height, heading * 0.1, 1, Math.sin(bird.phase) * 0.64,
+        vultureSize() * bird.scale, bird.opacity, 10);
+    }
+  }
 }
 
 function resize() {
@@ -327,6 +351,7 @@ function tick(time) {
   context.clearRect(0, 0, width, height);
   drawPerchedBirds(step);
   drawVulture(step);
+  if (mobileBirds.matches) drawCompanionBirds(step);
   spawnIn -= step;
   if (weeds.length < 2 && spawnIn <= 0) {
     weeds.push(makeWeed());
@@ -450,6 +475,13 @@ function syncMotion() {
   lastTime = undefined;
   spawnIn = 2.5;
   flight = nextFlight();
+  companionFlights.length = 0;
+  if (mobileBirds.matches) {
+    companionFlights.push(
+      { flight: { ...nextFlight({ toX: 0.78, toY: 0.1 }), elapsed: 2 }, scale: 0.77, opacity: 0.53, phase: 1, speed: 7 },
+      { flight: { ...nextFlight({ toX: 0.32, toY: 0.25 }), elapsed: 4 }, scale: 0.62, opacity: 0.44, phase: 3, speed: 9 },
+    );
+  }
   birdPosition = undefined;
   fallenBird = undefined;
   wingPhase = 0;
@@ -466,4 +498,5 @@ function syncMotion() {
 
 new ResizeObserver(resize).observe(canvas);
 reducedMotion.addEventListener("change", syncMotion);
+mobileBirds.addEventListener("change", syncMotion);
 syncMotion();
