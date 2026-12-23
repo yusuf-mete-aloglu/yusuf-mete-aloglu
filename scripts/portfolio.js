@@ -242,27 +242,29 @@ gsap.matchMedia().add('(prefers-reduced-motion:no-preference)',()=>{
 const steps=all('.rail article');
 gsap.matchMedia().add('(min-width:761px) and (prefers-reduced-motion:no-preference)',()=>{
  const timeline=gsap.timeline({scrollTrigger:{trigger:'#method',start:'top top',end:'bottom bottom',scrub:.42}});
+ // Give Interaction & motion and Web development more scroll time.
+ const pace=t=>t+.25*Math.max(0,Math.min(1,t-1))+.25*Math.max(0,Math.min(1,t-2));
  gsap.from('.byline',{opacity:0,y:10,scrollTrigger:{trigger:'#method',start:'top 30%',end:'top top',scrub:.2}});
- timeline.to('.byline',{opacity:0,y:-8,duration:.28},3.69);
- timeline.from('.sequence .stroke',{'--draw':1,duration:4,ease:'none'},0);
+ timeline.to('.byline',{opacity:0,y:-8,duration:.28},pace(3.69));
+ timeline.from('.sequence .stroke',{'--draw':1,duration:4.5,ease:'none'},0);
  steps.forEach((el,i)=>{
-  if(i)timeline.from(el,{autoAlpha:0,y:16,duration:.22,ease:'sine.inOut'},i-.085);
-  if(i<3)timeline.to(el,{autoAlpha:0,y:-14,duration:.22,ease:'sine.inOut'},i+.68);
+  if(i)timeline.from(el,{autoAlpha:0,y:16,duration:.22,ease:'sine.inOut'},pace(i-.085));
+  if(i<3)timeline.to(el,{autoAlpha:0,y:-14,duration:.22,ease:'sine.inOut'},pace(i+.68));
  });
- timeline.fromTo('.sequence', {backgroundColor:'#f3e6d1'}, {backgroundColor:'#e3c8a6',duration:1},.3)
- .to('.sequence',{backgroundColor:'#41251b',duration:.26,ease:'sine.inOut'},1.775)
- .set('.sequence',{color:'#f3e6d1'},1.905)
- .to('.sequence',{backgroundColor:'#140e0b',duration:.75},3.25)
+ timeline.fromTo('.sequence', {backgroundColor:'#f3e6d1'}, {backgroundColor:'#e3c8a6',duration:1},pace(.3))
+ .to('.sequence',{backgroundColor:'#41251b',duration:.26,ease:'sine.inOut'},pace(1.775))
+ .set('.sequence',{color:'#f3e6d1'},pace(1.905))
+ .to('.sequence',{backgroundColor:'#140e0b',duration:.75},pace(3.25))
  .fromTo('.draft .monitor-art',{scale:1},{scale:1.045,duration:.93,ease:'sine.inOut'},0)
- .from('.frames b',{scaleX:0,duration:.85},1)
- .from('.tracing svg',{'--pen':1,duration:.82},1)
- .to('.development>img',{scale:1.04,opacity:0,duration:.18},2.17)
- .from('.palette',{y:16,scale:.98,opacity:0,duration:.23},2.36)
- .from('.desktop',{x:22,scale:1.11,duration:.64},3)
- .from('.phone',{x:48,y:22,opacity:0,duration:.53},3.13);
+ .from('.frames b',{scaleX:0,duration:1.1},pace(1))
+ .from('.tracing svg',{'--pen':1,duration:1.07},pace(1))
+ .to('.development>img',{scale:1.04,opacity:0,duration:.18},pace(2.17))
+ .from('.palette',{y:16,scale:.98,opacity:0,duration:.23},pace(2.36))
+ .from('.desktop',{x:22,scale:1.11,duration:.64},pace(3))
+ .from('.phone',{x:48,y:22,opacity:0,duration:.53},pace(3.13));
 });
 gsap.matchMedia().add('(max-width:760px) and (prefers-reduced-motion:no-preference)',()=>{
- steps.forEach(el=>gsap.from(el,{opacity:0,y:35,scrollTrigger:{trigger:el,start:'top 99%',end:'top 62%',scrub:.3}}));
+ steps.forEach((el,i)=>gsap.from(el,{opacity:0,y:35,scrollTrigger:{trigger:el,start:'top 99%',end:i===1||i===2?'top 48%':'top 62%',scrub:.3}}));
  gsap.from('.testing .phone',{x:30,opacity:0,scrollTrigger:{trigger:'.testing',start:'top 85%',end:'center 55%',scrub:.25}});
  const mobileDemo=gsap.timeline({scrollTrigger:{trigger:'.development',start:'center 62%',end:'center 30%',scrub:.23}});
  mobileDemo.to('.development>img',{scale:1.035,opacity:0,duration:.21},0)

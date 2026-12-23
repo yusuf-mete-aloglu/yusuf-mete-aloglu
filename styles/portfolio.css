@@ -64,7 +64,7 @@ svg:not(.library){fill:none;stroke:currentColor;stroke-linecap:round;stroke-line
 .specimen img{width:100%;height:100%;object-fit:cover;min-height:0}
 .specimen svg{width:70%;stroke-dasharray:1;stroke-dashoffset:var(--pen,0)}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
-.motion #method{height:680svh}
+.motion #method{height:750svh}
 .motion .sequence{height:100svh;padding:0}
 .motion .rail{position:relative;height:min(48vh,34vw);margin:0}
 .motion .rail article{position:absolute;inset:0;margin:0}
@@ -418,4 +418,8 @@ body.reading{overflow:hidden}
 @container (aspect-ratio > 1.7) or (aspect-ratio < 1){
  .specimen.draft .monitor-art{object-fit:contain}
  .specimen.draft::before{content:"";position:absolute;inset:-10%;background:url(../assets/karga-studio-en.png) center/cover;filter:blur(18px)}
+}
+
+@media(max-width:760px) and (prefers-reduced-motion:no-preference){
+ .rail article:nth-child(2),.rail article:nth-child(3){margin-block:20vh}
 }
