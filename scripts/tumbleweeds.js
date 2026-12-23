@@ -6,7 +6,7 @@ const weeds = [];
 const fragments = [];
 const pointer = { x: Infinity, y: Infinity };
 const random = (min, max) => min + Math.random() * (max - min);
-const twigColors = ["#503320", "#6c462a", "#946139", "#bb8c55"];
+const twigColors = ["#684129", "#865531", "#ad7744", "#d1a16a"];
 const perches = [
   { x: 848, y: 409, size: 0.74, facing: -1 },
   { x: 802, y: 447, size: 0.52, facing: 1 },
@@ -281,7 +281,7 @@ function drawPerchedBirds(step) {
 function makeWeed(visible = false) {
   const direction = visible || Math.random() < 0.7 ? 1 : -1;
   const distant = !visible && Math.random() < 0.6;
-  const nearRadius = random(24, 36);
+  const nearRadius = random(27, 39);
   const nearLane = random(0.83, 0.95);
   const startingLane = distant ? random(0.63, 0.77) : nearLane;
   return {
@@ -316,7 +316,7 @@ function weedY(weed) {
 function drawWeed(weed, y) {
   const { radius, x } = weed;
   context.save();
-  context.globalAlpha = Math.min(1, weed.age / 0.55) * (0.63 + 0.22 * weed.depth);
+  context.globalAlpha = Math.min(1, weed.age / 0.55) * (0.78 + 0.22 * weed.depth);
   context.translate(x, y);
   context.fillStyle = "rgb(49 31 17 / 28%)";
   context.beginPath();
@@ -324,7 +324,7 @@ function drawWeed(weed, y) {
   context.fill();
   context.rotate(weed.roll);
   context.lineCap = "round";
-  context.lineWidth = 1.55;
+  context.lineWidth = 2.1;
   for (const { start, sweep, reach, bend, color } of weed.twigs) {
     const end = start + sweep;
     const tip = radius * reach;
