@@ -241,7 +241,7 @@ gsap.matchMedia().add('(prefers-reduced-motion:no-preference)',()=>{
 });
 const steps=all('.rail article');
 gsap.matchMedia().add('(min-width:761px) and (prefers-reduced-motion:no-preference)',()=>{
- const timeline=gsap.timeline({scrollTrigger:{trigger:'#method',start:'top top',end:'bottom bottom',scrub:.26}});
+ const timeline=gsap.timeline({scrollTrigger:{trigger:'#method',start:'top top',end:'bottom bottom',scrub:.42}});
  gsap.from('.byline',{opacity:0,y:10,scrollTrigger:{trigger:'#method',start:'top 30%',end:'top top',scrub:.2}});
  timeline.to('.byline',{opacity:0,y:-8,duration:.28},3.69);
  timeline.from('.sequence .stroke',{'--draw':1,duration:4,ease:'none'},0);
@@ -262,7 +262,7 @@ gsap.matchMedia().add('(min-width:761px) and (prefers-reduced-motion:no-preferen
  .from('.phone',{x:48,y:22,opacity:0,duration:.53},3.13);
 });
 gsap.matchMedia().add('(max-width:760px) and (prefers-reduced-motion:no-preference)',()=>{
- steps.forEach(el=>gsap.from(el,{opacity:0,y:35,scrollTrigger:{trigger:el,start:'top 99%',end:'top 72%',scrub:true}}));
+ steps.forEach(el=>gsap.from(el,{opacity:0,y:35,scrollTrigger:{trigger:el,start:'top 99%',end:'top 62%',scrub:.3}}));
  gsap.from('.testing .phone',{x:30,opacity:0,scrollTrigger:{trigger:'.testing',start:'top 85%',end:'center 55%',scrub:.25}});
  const mobileDemo=gsap.timeline({scrollTrigger:{trigger:'.development',start:'center 62%',end:'center 30%',scrub:.23}});
  mobileDemo.to('.development>img',{scale:1.035,opacity:0,duration:.21},0)

@@ -64,7 +64,7 @@ svg:not(.library){fill:none;stroke:currentColor;stroke-linecap:round;stroke-line
 .specimen img{width:100%;height:100%;object-fit:cover;min-height:0}
 .specimen svg{width:70%;stroke-dasharray:1;stroke-dashoffset:var(--pen,0)}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){
-.motion #method{height:580svh}
+.motion #method{height:680svh}
 .motion .sequence{height:100svh;padding:0}
 .motion .rail{position:relative;height:min(48vh,34vw);margin:0}
 .motion .rail article{position:absolute;inset:0;margin:0}
@@ -176,7 +176,7 @@ nav{font-size:14px;gap:4vw}
  .outro h2{font-size:10.7vw}
  .schedule{padding-inline:12px}
  
- .rail article{margin:12vh 0}
+ .rail article{margin:14vh 0}
 }
 @media(prefers-reduced-motion:reduce){
  .bridge{background:var(--paper);color:var(--ink)}
