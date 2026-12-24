@@ -2,31 +2,6 @@ const profilePhoto = document.querySelector(".profile-photo");
 profilePhoto.addEventListener("contextmenu", event => event.preventDefault());
 profilePhoto.addEventListener("dragstart", event => event.preventDefault());
 
-const linkUrls = {
-  linkedin: "https://www.linkedin.com/in/yusuf-mete-alo%C4%9Flu-097868444/",
-  instagram: "https://www.instagram.com/yusuf.mt_/?hl=en",
-  cal: "https://cal.com/yusuf-mete-aloglu-wzncqm/30-dakika?overlayCalendar=true",
-};
-
-for (const [id, url] of Object.entries(linkUrls)) {
-  if (!URL.canParse(url) || new URL(url).protocol !== "https:") continue;
-
-  const button = document.getElementById(id);
-  const address = new URL(url);
-  const link = document.createElement("a");
-  link.className = button.className;
-  link.append(...button.children);
-  const path = address.pathname.replace(/^\/|\/$/g, "");
-  let label = decodeURI(path) || address.hostname;
-  if (id === "linkedin") label = label.replace(/-\d+$/, "");
-  if (id === "instagram" && path) label = `@${label}`;
-  if (id !== "cal") link.querySelector(".link-detail").textContent = label;
-  link.href = address.href;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  button.replaceWith(link);
-}
-
 const list = document.querySelector(".link-list");
 if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
   list.classList.add("reveal-pending");
