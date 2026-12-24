@@ -11,7 +11,6 @@ on:
       - sitemap.xml
       - indexnow.txt
       - favicon.ico
-      - favicon.svg
       - favicon-*.png
       - apple-touch-icon.png
       - assets/**
@@ -46,7 +45,7 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir -p "$RUNNER_TEMP/pages"
-          cp -R index.html 404.html favicon.ico favicon.svg favicon-16.png favicon-32.png favicon-48.png favicon-64.png apple-touch-icon.png _headers robots.txt sitemap.xml indexnow.txt assets scripts styles vendor links projects "$RUNNER_TEMP/pages/"
+          cp -R index.html 404.html favicon.ico favicon-16.png favicon-32.png favicon-48.png favicon-64.png apple-touch-icon.png _headers robots.txt sitemap.xml indexnow.txt assets scripts styles vendor links projects "$RUNNER_TEMP/pages/"
       - name: Deploy to the existing Pages project
         uses: cloudflare/wrangler-action@v4
         with:
