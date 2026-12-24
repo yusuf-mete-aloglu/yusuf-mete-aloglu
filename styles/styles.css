@@ -101,14 +101,6 @@ body { margin: 0; }
   text-shadow: 0 2px 14px #261810;
 }
 
-.profile-intro {
-  max-width: 30ch;
-  margin: 10px 0 0;
-  color: #d0bcaa;
-  font-size: .95rem;
-  line-height: 1.4;
-}
-
 .profile-given-name {
   display: block;
   font-style: normal;
@@ -363,7 +355,7 @@ a.link:focus-visible {
 .link:focus-visible{outline:3px solid #fff5df;outline-offset:4px;box-shadow:0 0 0 5px #3d1908}
 @media(hover:hover){.link:hover{filter:brightness(1.06)}}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.link{transition:translate .22s,filter .22s}.link:hover{translate:0 -1px}}
-@media(max-width:520px){.profile-intro{font-size:.93rem}.page{padding:28px 16px}.link{padding-right:36px}.link-detail{font-size:.9rem}.profile{gap:16px}}
+@media(max-width:520px){.page{padding:28px 16px}.link{padding-right:36px}.link-detail{font-size:.9rem}.profile{gap:16px}}
 @media(prefers-reduced-motion:reduce){.link,.link-list li{animation:none!important;transition:none!important}}
 
 .profile-given-name,.profile-surname{font-family:Gabarito,system-ui,sans-serif;font-weight:550;letter-spacing:-.035em}
