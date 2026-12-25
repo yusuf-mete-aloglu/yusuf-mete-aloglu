@@ -14,11 +14,11 @@ h1,h2,h3,h4{font:560 clamp(48px,7vw,128px)/1 Gabarito,sans-serif;letter-spacing:
 h4{font-size:clamp(38px,4vw,78px)}
 p{max-width:47ch;font-size:clamp(18px,1.5vw,26px);margin:1.3em 0}
 
-.monogram{font-weight:800;font-size:27px;letter-spacing:-.065em}
+.monogram{font-weight:800;font-size:27px;letter-spacing:-.015em}
 nav{display:flex;gap:3vw;font-size:16px;flex-wrap:wrap}
 .at-start :is(header,.lang){opacity:var(--entrance,0);pointer-events:none}
 .hero,.sequence,.finale{height:100svh;position:sticky;top:0;overflow:hidden;display:grid;place-items:center}
-.hero,.finale{background:radial-gradient(ellipse at 50% 50%,#41241766,transparent 65%),var(--night)}
+.hero,.finale{background:var(--night)}
 #top:not(.cinematic) .overture{display:none}
 .cinematic{height:535svh}
 .overture,.formation{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -115,10 +115,10 @@ nav{font-size:14px;gap:4vw}
 @media(max-height:520px){.overture svg{width:37vw}.sequence h2{font-size:42px}.rail h4{font-size:28px}.rail p{font-size:16px;margin:.5em 0}}
 
 /* Opening daylight and the continuous horizon */
-.cinematic .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 45% 36%,#fffaef 5%,#f4e5cf 65%,#deb790);opacity:var(--day,1)}
+.cinematic .hero:before{content:"";position:absolute;inset:0;background:#f4e5cf;opacity:var(--day,1)}
 .overture svg{color:color-mix(in srgb,#64351d calc(var(--day,1)*100%),#e6a164)}
 .sculpture{filter:brightness(calc(.22 + var(--light,1)*.78))}
-#projects{padding-top:7svh;background:linear-gradient(var(--paper) 0 calc(100% - clamp(290px,29vw,520px)),color-mix(in srgb,#25160e calc(var(--wash,1)*100%),var(--paper)))}
+#projects{padding-top:7svh;--fade-start:calc(100% - clamp(48px,13svh,128px));--fade-soft:calc(100% - clamp(32px,8svh,78px));--fade-mid:calc(100% - clamp(16px,4svh,40px));background:linear-gradient(to bottom,var(--paper) 0 var(--fade-start),color-mix(in srgb,var(--paper) 88%,#25160e) var(--fade-soft),color-mix(in srgb,var(--paper) 54%,#25160e) var(--fade-mid),color-mix(in srgb,#25160e calc(var(--wash,1)*100%),var(--paper)) 100%)}
 #projects .stroke{height:clamp(290px,29vw,520px);min-height:240px;margin-top:3vh}
 .work-grid{gap:clamp(46px,6vw,108px);align-items:start}
 .work-grid a:nth-child(3){width:118%;margin-left:26%}
@@ -166,7 +166,6 @@ nav{font-size:14px;gap:4vw}
 .waiting{margin:auto;font-size:16px}
 @media(max-width:760px){
  .work-grid a:nth-child(n){width:100%;margin:0}
- #projects{background:linear-gradient(var(--paper) 0 calc(100% - 290px),color-mix(in srgb,#25160e calc(var(--wash,1)*100%),var(--paper)))}
  #projects .stroke{min-height:235px}
  .motion .bridge{height:166svh}
  .bridge h2{font-size:clamp(30px,8vw,48px)}
@@ -399,7 +398,7 @@ body.reading{overflow:hidden}
 
 /* Biography heading and signature share a column. */
 #about .bio{display:grid;grid-template-columns:1fr 1.26fr;gap:6vw;align-items:start;position:relative;padding-top:3.8vw}
-#about h2{font-size:clamp(54px,8.4vw,168px);font-weight:540;letter-spacing:-.053em;margin:0}
+#about h2{font-size:clamp(54px,8.4vw,168px);font-weight:540;letter-spacing:-.018em;margin:0}
 #about .bio-copy{display:grid;gap:1.6em}
 #about p{margin:0;max-width:35ch;font-size:clamp(19px,1.63vw,30px);line-height:1.48;letter-spacing:-.014em;color:#554436}
 #about p:first-of-type{font-size:clamp(26px,2.67vw,54px);line-height:1.16;letter-spacing:-.035em;max-width:26ch;color:#29190f}
