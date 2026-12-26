@@ -32,7 +32,10 @@ let lang='en';
 try{if(localStorage.getItem('yma-language-choice')==='tr')lang='tr'}catch{}
 const tr=pair=>pair[lang==='tr'?1:0];
 function src(file){
- if(/^karga-(home|work|team|mobile|process)$/.test(file))return 'assets/'+file+'-'+lang+'.webp?v=785c7bf';
+ if(/^karga-(home|work|team|mobile|process)$/.test(file)){
+  const version=file==='karga-team'?'e7a8992':'785c7bf';
+  return 'assets/'+file+'-'+lang+'.webp?v='+version;
+ }
  const localized=lang==='tr'&&/^(functional-|portfolio-)/.test(file)?'-tr':'';
  return 'assets/'+file+localized+(file.includes('.')?'':'.webp')+(file.startsWith('functional-')?'?v=121':'');
 }
