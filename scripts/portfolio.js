@@ -18,6 +18,13 @@ const projects=[
  ['functional-search',['A keyboard shortcut','Klavye kısayolu'],['Ctrl or Cmd + K opens a searchable palette. Results can be selected with the arrow keys and opened with Enter.','Ctrl veya Cmd + K ile arama paleti açılıyor. Sonuçlar ok tuşlarıyla seçilip Enter ile açılabiliyor.']],
  ['functional-tool',['Files stay on the device','Dosyalar cihazda kalır'],['The image converter accepts multiple files and lets users choose the output format and quality. Processing happens on the device.','Görsel dönüştürücü birden fazla dosya alıyor ve çıktı biçimiyle kaliteyi seçmeye izin veriyor. İşlem cihaz üzerinde gerçekleşiyor.']],
  ['functional-phone',['Tools on a phone','Telefonda araçlar'],['The mobile tool view keeps categories, favourites and recent tools within reach through the bottom navigation.','Mobil araç ekranındaki alt menü kategorilere, favorilere ve son kullanılan araçlara erişim sağlıyor.']]]},
+ {slug:'eduvoiy',name:['Eduvoiy','Eduvoiy'],tone:'#dceaff',cover:'eduvoiy-home',
+ url:'https://www.eduvoiy.com/',role:['Team project','Ekip projesi'],
+ intro:['I worked with a team on Eduvoiy, a site that helps students compare the cost of studying abroad. It brings tuition fees and living costs together so students can see how far their budget might take them.','Eduvoiy’i bir ekiple birlikte geliştirdik. Yurt dışında okumak isteyen öğrenciler, okul ücretlerini ve yaşam giderlerini bir arada görerek bütçelerine uygun seçenekleri karşılaştırabiliyor.'],
+ scenes:[
+ ['eduvoiy-home',['Where to start','İlk adım'],['Students can search for a university they already have in mind or explore countries by their estimated annual costs.','Öğrenciler akıllarındaki üniversiteyi arayabiliyor veya ülkeleri tahmini yıllık giderlere göre keşfedebiliyor.']],
+ ['eduvoiy-budget',['One budget, several destinations','Tek bütçe, farklı ülkeler'],['Moving the budget slider changes which countries fall within reach. The chart shows the range of costs in each country before scholarships.','Öğrenciler yıllık bütçelerini değiştirdikçe karşılayabilecekleri ülkeler de değişiyor. Grafik, her ülke için burslar hesaba katılmadan önceki gider aralığını gösteriyor.']],
+ ['eduvoiy-universities',['A university shortlist','Üniversite listesi'],['Each card pairs a campus photo with the location and estimated yearly cost. Students can save universities to revisit as they narrow down their choices.','Her kartta kampüs fotoğrafı, üniversitenin konumu ve tahmini yıllık giderler yer alıyor. Öğrenciler ilgilerini çeken üniversiteleri kaydedip daha sonra tekrar inceleyebiliyor.']]]},
  {slug:'portfolio',name:['Personal portfolio','Kişisel portfolyo'],tone:'#452a1c',cover:'portfolio-preview',
  url:'https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/',tech:'HTML, CSS, JavaScript, Three.js, GSAP',
  role:['Interface design, 3D modelling and development','Arayüz tasarımı, 3B modelleme ve geliştirme'],
@@ -36,11 +43,12 @@ function src(file){
   const version=file==='karga-team'?'e7a8992':'785c7bf';
   return 'assets/'+file+'-'+lang+'.webp?v='+version;
  }
- const localized=lang==='tr'&&/^(functional-|portfolio-)/.test(file)?'-tr':'';
+ const localized=lang==='tr'&&/^(functional-|portfolio-|eduvoiy-)/.test(file)?'-tr':'';
  return 'assets/'+file+localized+(file.includes('.')?'':'.webp')+(file.startsWith('functional-')?'?v=121':'');
 }
 const pic=(file,title)=>'<img loading="lazy" src="'+src(file)+'" alt="'+tr(title)+'">';
 const art={
+ eduvoiy:'<span class="edu-brand"><img src="assets/eduvoiy-logo.webp" alt="">Eduvoiy</span>',
  karga:'<img src="assets/karga-acik.webp" alt="">',
  functional:'<img src="assets/functional.svg?v=121" alt="Functional">',
  portfolio:'<svg viewBox="0 0 360 148"><use href="#signature-traces"/></svg>'
@@ -80,7 +88,7 @@ function route(translate=false){
   const back='<a href="#projects">← '+tr(['Selected Works','Seçili İşler'])+'</a>';
   reader.style.setProperty('--tone',p.tone);
   reader.innerHTML=`${back}<h1>${tr(p.name)}</h1><p>${tr(p.intro)}</p>
-  <div>${tr(p.role)} · ${p.tech}</div>
+  <div>${[tr(p.role),p.tech].filter(Boolean).join(' · ')}</div>
   ${cover(p)}
   ${p.scenes.map(([file,title,copy])=>`<section><a target="_blank" rel="noopener" href="${src(file)}">${pic(file,title)}</a><div><h4>${tr(title)}</h4><p>${tr(copy)}</p></div></section>`).join('')}
   <nav><a target="_blank" rel="noopener" href="${p.url}">${tr(['Visit Website','Siteyi ziyaret et'])} ↗</a>${back}<a href="#contact">${tr(['Get in Touch','İletişim'])}</a></nav>`;

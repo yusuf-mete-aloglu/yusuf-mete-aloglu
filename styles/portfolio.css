@@ -121,7 +121,10 @@ nav{font-size:14px;gap:4vw}
 #projects{padding-top:7svh;--fade-start:calc(100% - clamp(48px,13svh,128px));--fade-soft:calc(100% - clamp(32px,8svh,78px));--fade-mid:calc(100% - clamp(16px,4svh,40px));background:linear-gradient(to bottom,var(--paper) 0 var(--fade-start),color-mix(in srgb,var(--paper) 88%,#25160e) var(--fade-soft),color-mix(in srgb,var(--paper) 54%,#25160e) var(--fade-mid),color-mix(in srgb,#25160e calc(var(--wash,1)*100%),var(--paper)) 100%)}
 #projects .stroke{height:clamp(290px,29vw,520px);min-height:240px;margin-top:3vh}
 .work-grid{gap:clamp(46px,6vw,108px);align-items:start}
-.work-grid a:nth-child(3){width:118%;margin-left:26%}
+.cover.eduvoiy{background:linear-gradient(158deg,#f6faff,#dceaff 50%,#a5c3ed);color:#11294b}
+.edu-brand{display:flex;align-items:center;gap:2cqw;font:650 12cqw/1 Gabarito,sans-serif;letter-spacing:-.055em}
+.cover.eduvoiy .edu-brand img,#reader>.cover.eduvoiy .edu-brand img{width:15cqw;height:auto}
+#reader>.cover.eduvoiy .edu-brand{font-size:min(10cqw,120px)}
 .work-grid a:focus-visible{outline:2px solid #a54a1d;outline-offset:9px}
 .cover{display:grid;place-items:center;position:relative;aspect-ratio:1.48;isolation:isolate;container-type:inline-size}
 .cover>*{transition:scale .8s cubic-bezier(.2,.8,.25,1)}
