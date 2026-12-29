@@ -230,6 +230,7 @@ header.wrap{position:absolute;z-index:7;inset:16px 0 auto;width:fit-content;tran
 .marks img{height:auto;object-fit:contain;pointer-events:none}
 .marks .monogram{translate:0 -16%;rotate:-4deg;color:#f2e2c9}
 .marks>img:nth-of-type(-n+2){width:clamp(94px,9vw,150px);border-radius:17%}
+.marks .eduvoiy{width:clamp(94px,9vw,150px);border-radius:16%;translate:0 8%;background:#0f1530}
 .marks>img:nth-of-type(1){translate:0 18%;rotate:2deg;background:white}
 .marks img:nth-of-type(2){translate:0 -19%;rotate:-3deg;background:black}
 .marks .crow{translate:0 24%;rotate:4deg;width:clamp(148px,15vw,270px);background:transparent;padding:1.5%;border-radius:13px}
@@ -377,6 +378,7 @@ body.reading{overflow:hidden}
  .marks>img:nth-of-type(-n+2){width:82px}
  .marks .crow{width:133px;padding:10px 14px}
  .marks img:nth-of-type(3){width:84px}
+ .marks .eduvoiy{width:84px}
  #reader{top:calc(50px + env(safe-area-inset-top));padding-top:12px}
  .reading #reader>a:first-child{position:fixed;top:calc(14px + env(safe-area-inset-top));left:6.5%;font-size:15px;z-index:8}
 
