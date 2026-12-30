@@ -22,14 +22,35 @@ function revealLinkBubbles() {
   const icons = cards.map(card => card.querySelector(".link-icon").getBoundingClientRect());
   cards.forEach((card, index) => {
     const icon = icons[index];
+    card.style.setProperty("--open-delay", `${1150 + index * 32}ms`);
     card.style.setProperty("--bubble-start-x", `${originX - icon.left - icon.width / 2}px`);
     card.style.setProperty("--bubble-start-y", `${originY - icon.top - icon.height / 2}px`);
-    card.style.setProperty("--bubble-delay", `${index * 48}ms`);
+    card.style.setProperty("--bubble-delay", `${170 + (cards.length - 1 - index) * 56}ms`);
   });
   const lastCard = cards.at(-1);
   lastCard.addEventListener("animationend", event => {
-    if (event.animationName === "bubble-drop") list.classList.remove("reveal-on-load");
+    if (event.animationName === "bubble-open") list.classList.remove("reveal-on-load");
   });
   list.addEventListener("focusin", () => list.classList.remove("reveal-on-load"), { once: true });
   list.classList.add("reveal-on-load");
 }
+
+const copy = document.querySelector(".copy");
+const notice = document.querySelector(".notice");
+let noticeTimer;
+
+async function copyText(value, message) {
+  try {
+    await navigator.clipboard.writeText(value);
+    notice.textContent = message;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { notice.textContent = ""; }, 2200);
+  } catch {
+    window.prompt("Copy this text", value);
+  }
+}
+
+copy.hidden = false;
+copy.addEventListener("click", () => {
+  copyText(document.querySelector(".email .link-detail").textContent, "Email copied");
+});
