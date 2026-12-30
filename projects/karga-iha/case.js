@@ -1,4 +1,4 @@
-import "../../scripts/portfolio-content.js";
+import "../../scripts/portfolio-content.js?v=2";
 import "../../scripts/editorial-motion.js";
 
 const buttons = document.querySelector(".variant-switch");

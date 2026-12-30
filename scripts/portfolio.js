@@ -10,7 +10,7 @@ const projects=[
  ['karga-process',['From a sketch to a test','Çizimden denemeye'],['I used the questions the team asks at each stage to tell the story of a prototype, from choosing materials to testing the electronics and software together.','Bir prototipin yolculuğunu takımın her aşamada sorduğu sorularla anlattım. Hangi malzeme uygun? Elektronik ve yazılım birlikte nasıl çalışıyor? Denemeden ne öğrendik?']],
  ['karga-team',['A conversation with Karga','Karga ile görüşme'],['I paired team profiles with appointment booking so visitors can find the people behind each discipline and arrange a conversation without leaving the site.','Ziyaretçilerin kimin hangi alanda çalıştığını öğrenip ekiple doğrudan görüşebilmesi için üye profillerini ve randevu takvimini aynı sayfada bir araya getirdim.']]]},
  {slug:'functional',name:['Functional','Functional'],tone:'#123c33',cover:'functional-catalog',
- url:'https://yusuf-mete-aloglu.github.io/fonksiyonel/',tech:'React, TypeScript, Vite, Tauri',
+ url:'https://ymetealoglu.xyz/',tech:'React, TypeScript, Vite, Tauri',
  role:['Web & desktop','Web ve masaüstü'],
  intro:['A bilingual toolkit with 40 on-device tools for images, PDFs, text, code, audio and video. It runs in the browser and as a desktop app for Windows and macOS.','Görsel, PDF, metin, kod, ses ve video için cihazda çalışan 40 araçtan oluşan iki dilli bir uygulama. Tarayıcıda ve Windows ile macOS üzerinde masaüstü uygulaması olarak çalışıyor.'],
  scenes:[
@@ -26,7 +26,7 @@ const projects=[
  ['eduvoiy-budget',['One budget, several destinations','Tek bütçe, farklı ülkeler'],['Moving the budget slider changes which countries fall within reach. The chart shows the range of costs in each country before scholarships.','Öğrenciler yıllık bütçelerini değiştirdikçe karşılayabilecekleri ülkeler de değişiyor. Grafik, her ülke için burslar hesaba katılmadan önceki gider aralığını gösteriyor.']],
  ['eduvoiy-universities',['A university shortlist','Üniversite listesi'],['Each card pairs a campus photo with the location and estimated yearly cost. Students can save universities to revisit as they narrow down their choices.','Her kartta kampüs fotoğrafı, üniversitenin konumu ve tahmini yıllık giderler yer alıyor. Öğrenciler ilgilerini çeken üniversiteleri kaydedip daha sonra tekrar inceleyebiliyor.']]]},
  {slug:'portfolio',name:['Personal portfolio','Kişisel portfolyo'],tone:'#452a1c',cover:'portfolio-preview',
- url:'https://yusuf-mete-aloglu.github.io/yusuf-mete-aloglu/',tech:'HTML, CSS, JavaScript, Three.js, GSAP',
+ url:'https://ymetealoglu.com/',tech:'HTML, CSS, JavaScript, Three.js, GSAP',
  role:['Interface design, 3D modelling and development','Arayüz tasarımı, 3B modelleme ve geliştirme'],
  intro:['A personal portfolio built around my signature and a leather hat I modelled in Three.js.','İmzam ve Three.js ile modellediğim deri şapka etrafında tasarladığım kişisel portfolyom.'],
  scenes:[
@@ -56,6 +56,8 @@ const art={
 function cover(p){
  return `<div class="cover ${p.slug}" aria-hidden="true">${art[p.slug]||pic(p.cover,p.name)}</div>`;
 }
+// Keep the cards bound to ScrollTrigger and preserve keyboard focus across translations.
+$('.work-grid').innerHTML=projects.map(p=>`<a href="#works/${p.slug}" style="--tone:${p.tone}">${cover(p)}<h3 data-en="${p.name[0]}" data-tr="${p.name[1]}"></h3></a>`).join('');
 function localize(){
  document.documentElement.lang=lang;
  for(const el of all('[data-en]')){
@@ -67,7 +69,6 @@ function localize(){
    else image.src=src(image.dataset.screen);
  }
  all('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.lang===lang));
- $('.work-grid').innerHTML=projects.map(p=>`<a href="#works/${p.slug}" style="--tone:${p.tone}">${cover(p)}<h3>${tr(p.name)}</h3></a>`).join('');
 }
 let activeSlug;
 // The reader owns its scroll. The document retains the list's geometry even
@@ -100,13 +101,20 @@ function route(translate=false){
    const dest=document.getElementById(hash)||$('#top');
    const entry=history.state;
    const restore=projects.some(item=>item.slug===entry?.listFor)&&Number.isFinite(entry.listY);
-   if(restore)scrollTo({top:entry.listY,behavior:'instant'});
-   else dest.scrollIntoView({behavior:'instant'});
-   if(returning){
-     const focus=restore?$('.work-grid .'+entry.listFor).parentElement:dest;
-     focus.tabIndex=restore?0:-1;focus.focus({preventScroll:true});
-     window.dispatchEvent(new Event('scroll'));
+   if(restore){
+     const card=$('.work-grid .'+entry.listFor).parentElement;
+     scrollTo({top:entry.listY,behavior:'instant'});
+     const bounds=card.getBoundingClientRect();
+     if(bounds.bottom<=0||bounds.top>=innerHeight)card.scrollIntoView({block:'center',behavior:'instant'});
+     card.focus({preventScroll:true});
+   }else{
+     dest.scrollIntoView({behavior:'instant'});
+     if(returning||document.activeElement.matches('#menu a,.skip')){
+       dest.tabIndex=-1;
+       dest.focus({preventScroll:true});
+     }
    }
+   if(returning)window.dispatchEvent(new Event('scroll'));
   }
  }
  requestAnimationFrame(syncLanguage);
@@ -127,11 +135,17 @@ all('.lang button').forEach(b=>b.onclick=()=>{
  else change();
 });
 let changing,revision=0,handledURL=location.href;
-function transition(){
+function transition(event){
  handledURL=location.href;
  const current=++revision;
  changing?.skipTransition();
- if(!document.startViewTransition||reduced.matches){route();return}
+ if(!document.startViewTransition||reduced.matches){
+   // During traversal Chrome may scroll to the fragment after popstate.
+   if(event?.type==='popstate'&&history.state?.listFor){
+     requestAnimationFrame(()=>{if(current===revision)route()});
+   }else route();
+   return;
+ }
  const slug=location.hash==='#works/fonksiyonel'?'functional':projects.find(p=>location.hash==='#works/'+p.slug)?.slug;
  const selected=slug||(!reader.hidden&&location.hash!=='#contact'?activeSlug:null);
  // Only the selected cover gets an independent snapshot in either direction.
@@ -197,14 +211,17 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');
  if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- const section=reader.hidden&&!a.classList.contains('skip')&&['top','projects','about','method','contact'].includes(a.hash.slice(1));
- if(section&&window.navigateWithCurtain){
+ const section=reader.hidden&&['top','projects','about','method','contact'].includes(a.hash.slice(1));
+ if(section){
    e.preventDefault();
-   window.navigateWithCurtain(a.textContent.trim(),()=>{
+   const visit=()=>{
      if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+     else if(history.state?.listFor)history.replaceState(null,'',a.hash);
      handledURL=location.href;
      route();
-   });
+   };
+   if(a.classList.contains('skip')||!window.navigateWithCurtain)visit();
+   else window.navigateWithCurtain(a.textContent.trim(),visit);
    return;
  }
  e.preventDefault();
@@ -267,8 +284,8 @@ gsap.matchMedia().add('(min-width:761px) and (prefers-reduced-motion:no-preferen
  .fromTo('.draft .monitor-art',{scale:1},{scale:1.045,duration:.93,ease:'sine.inOut'},0)
  .from('.frames b',{scaleX:0,duration:1.1},pace(1))
  .from('.tracing svg',{'--pen':1,duration:1.07},pace(1))
- .to('.development>img',{scale:1.04,opacity:0,duration:.18},pace(2.17))
- .from('.palette',{y:16,scale:.98,opacity:0,duration:.23},pace(2.36))
+ .to('.development>img',{scale:1.04,opacity:.16,duration:.32,ease:'sine.inOut'},pace(2.17))
+ .from('.palette',{y:16,scale:.98,opacity:0,duration:.26,ease:'sine.inOut'},pace(2.24))
  .from('.desktop',{x:22,scale:1.11,duration:.64},pace(3))
  .from('.phone',{x:48,y:22,opacity:0,duration:.53},pace(3.13));
 });
@@ -276,9 +293,14 @@ gsap.matchMedia().add('(max-width:760px) and (prefers-reduced-motion:no-preferen
  steps.forEach((el,i)=>gsap.from(el,{opacity:0,y:35,scrollTrigger:{trigger:el,start:'top 99%',end:i===1||i===2?'top 48%':'top 62%',scrub:.3}}));
  gsap.from('.testing .phone',{x:30,opacity:0,scrollTrigger:{trigger:'.testing',start:'top 85%',end:'center 55%',scrub:.25}});
  const mobileDemo=gsap.timeline({scrollTrigger:{trigger:'.development',start:'center 62%',end:'center 30%',scrub:.23}});
- mobileDemo.to('.development>img',{scale:1.035,opacity:0,duration:.21},0)
-   .from('.palette',{y:12,scale:.98,opacity:0,duration:.26},.22);
- gsap.to('#method',{backgroundColor:'#140e0b',color:'#f3e6d1',scrollTrigger:{trigger:'.testing',start:'top 78%',end:'top 44%',scrub:true}});
+ mobileDemo.to('.development>img',{scale:1.035,opacity:.16,duration:.38,ease:'sine.inOut'},0)
+   .from('.palette',{y:12,scale:.98,opacity:0,duration:.38,ease:'sine.inOut'},.1);
+ // Change text polarity at the contrast crossover, never through the background colour.
+ gsap.timeline({scrollTrigger:{trigger:'.testing',start:'top 78%',end:'top 44%',scrub:true},defaults:{ease:'none'}})
+   .to('#method',{backgroundColor:'#140e0b',duration:1},0)
+   .to('#method',{color:'#000',duration:.53},0)
+   .set('#method',{color:'#fff'},.53)
+   .to('#method',{color:'#f3e6d1',duration:.47},.53);
 });
 
 // Sample the lit leather and the actual line boxes once per layout.
@@ -338,10 +360,10 @@ function paint(t){
  progress=t;
  const light=ease((t-.54)/.265);
  end.style.setProperty('--dawn',light);
- end.style.setProperty('--ink-visible',t<.34?1:0);
+ end.style.setProperty('--ink-visible',t>.03&&t<.34?1:0);
  end.style.setProperty('--word',ease((t-.86)/.07));
  if((t>.85)!==hadContactText){hadContactText=t>.85;requestAnimationFrame(syncLanguage)}
- const movable=t>.065&&t<.47;
+ const movable=!!window.renderFarewell&&t>.065&&t<.47;
  end.classList.toggle('movable',movable);
  if(!movable)closingGrip.release();
  if(!nearFooter||!dots.length)return;
@@ -380,15 +402,16 @@ gsap.matchMedia().add('(prefers-reduced-motion:no-preference)',()=>{
 // Rebuild the closing samples only near the footer, including after a language change.
 function prepareClosing(){
  layoutDirty=true;
- if(nearFooter)layout();
+ if(!nearFooter||reduced.matches)return;
+ if(!hat.src)hat.src='assets/hat.webp';
+ else layout();
 }
 hat.onload=prepareClosing;
 reduced.addEventListener('change',()=>requestAnimationFrame(prepareClosing));
 new IntersectionObserver(([e])=>{
  nearFooter=e.isIntersecting;
- if(!nearFooter)return;
- if(!hat.src)hat.src='assets/hat.webp';
- else if(layoutDirty)layout();
+ if(!nearFooter||reduced.matches)return;
+ if(layoutDirty)prepareClosing();
  else paint(progress);
 },{rootMargin:'700px'}).observe($('footer'));
 new ResizeObserver(prepareClosing).observe(end);
@@ -399,7 +422,9 @@ window.addEventListener('hatready',()=>{
 });
 route();
 
-const calendar=$('#booking'),waiting=$('.waiting');
+const calendar=$('#booking'),waiting=$('.waiting'),retry=$('.retry');
+waiting.hidden=false;
+retry.hidden=true;
 function loadCalendar(){
  const embed=document.createElement('script');
  embed.src='https://app.cal.com/embed/embed.js';
@@ -415,7 +440,7 @@ function loadCalendar(){
    waiting.dataset.tr='Takvim burada yüklenemedi.';
    waiting.textContent=waiting.dataset[lang];
    calendar.classList.add('failed');
-   $('.retry').hidden=false;
+   retry.hidden=false;
  }
  const timeout=setTimeout(fallback,11500);
  // The embed confirms readiness separately from loading its frame.
@@ -423,7 +448,7 @@ function loadCalendar(){
  function ready(){
    clearTimeout(timeout);
    waiting.hidden=true;
-   $('.retry').hidden=true;
+   retry.hidden=true;
    calendar.classList.remove('failed');
  }
  const observer=new MutationObserver(()=>{
@@ -548,7 +573,7 @@ function syncLanguage(){
  const heroText=top>-.38&&!document.body.classList.contains('at-start');
  const worksText=work<.54&&logos>1.06;
  const editorial=quote<.38&&closing>.38;
- const contactText=progress>.85&&schedule>0;
+ const contactText=(reduced.matches||progress>.85)&&schedule>0&&closing<1;
  const show=detail||heroText||worksText||editorial||contactText;
  const lightMethod=innerWidth<=760||reduced.matches?testing>.65:method>-2.2;
  const light=!detail&&(contactText||(worksText&&work<.08)||(editorial&&bio<1.18&&lightMethod));

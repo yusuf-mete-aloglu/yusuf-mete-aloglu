@@ -27,6 +27,8 @@ svg:not(.library){fill:none;stroke:currentColor;stroke-linecap:round;stroke-line
 .overture svg{width:min(60vw,625px);color:var(--accent);transform:translateY(calc(var(--ink-out,0)* -30svh)) scale(calc(1 - var(--ink-out,0)*.5));opacity:var(--fade,1)}
 .sculpture{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(98vw,110svh);aspect-ratio:1;touch-action:pan-y;cursor:grab;opacity:calc(var(--metal,0)*(1 - var(--exit,0)))}
 .sculpture canvas{width:100%;height:100%}
+.static-hat .sculpture{background:url(../assets/hat.webp) center/contain no-repeat;pointer-events:none}
+.static-hat .sculpture canvas{visibility:hidden}
 .stage.wrap{width:100%}
 .intro{position:relative;text-align:center;padding:0 2vw}
 #title{font-size:min(15.8vw,14svh,210px);font-weight:550;letter-spacing:-.042em;line-height:1.03;font-optical-sizing:none}
@@ -254,6 +256,7 @@ header.wrap{position:absolute;z-index:7;inset:16px 0 auto;width:fit-content;tran
 #booking{min-height:0}
 #booking.failed{display:none}
 .schedule .waiting{padding:24px 0 40px}
+.schedule .retry:not([hidden]){display:inline-block;margin-bottom:14px}
 @media(max-width:760px){
  header.wrap{inset:8px auto auto 2%;width:calc(96% - 77px)}
  #menu{padding:0 9px;gap:0;justify-content:space-between}

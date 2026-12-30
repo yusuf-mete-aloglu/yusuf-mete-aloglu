@@ -1,4 +1,31 @@
-:root { --case-ground: #192832; --case-mint: #a5c9c2; }
+:root {
+  --case-ground: #192832;
+  --case-mint: #a5c9c2;
+  --paper-ink: var(--ink);
+  --paper-muted: #644d40;
+  --paper-accent: #984b24;
+  --paper-line: #29190f40;
+}
+body { background: var(--paper); color: var(--ink); }
+.shell { width: min(87%, 78rem); margin-inline: auto; }
+.text-link { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; }
+.case-back a:hover, .case-close a:hover { color: var(--paper-accent); }
+.eyebrow { font-size: 1rem; margin: 0 0 1rem; }
+.sr-only, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.skip-link:focus { position: fixed; z-index: 3; padding: 12px; background: var(--paper); }
+.language {
+  display: flex;
+  padding: 2px;
+  position: absolute;
+  top: 1rem;
+  right: max(6.5%, (100% - 78rem) / 2);
+  z-index: 2;
+  background: var(--ink);
+  border: 0;
+  border-radius: 2rem;
+}
+.language button { padding: 8px; color: var(--paper); font-size: .85rem; border-radius: inherit; }
+.language [aria-pressed="true"] { background: var(--paper); color: var(--ink); }
 
 .case-back { display: flex; padding-block: .75rem; padding-right: 4rem; }
 .case-back .text-link, .case-close a { font-size: .92rem; }
@@ -8,7 +35,7 @@
 .case-hero {
   overflow: hidden;
   background: radial-gradient(ellipse at 72% 48%, #2d4451, var(--case-ground) 66%);
-  color: var(--cream);
+  color: var(--paper);
 }
 .case-hero-inner {
   display: grid;
@@ -20,7 +47,7 @@
 }
 .case-intro .eyebrow { color: var(--case-mint); }
 .case-intro h1, .case-page h2 {
-  font: 475 clamp(3.8rem, 8.1vw, 7.9rem)/.95 var(--serif);
+  font: 540 clamp(3.5rem, 8.1vw, 7.9rem)/.98 Gabarito, sans-serif;
   letter-spacing: -.042em;
   margin: 0;
 }

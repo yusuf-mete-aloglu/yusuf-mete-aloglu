@@ -70,7 +70,7 @@ function setLanguage(locale) {
 
 let locale = "en";
 try {
-  if (sessionStorage.getItem("portfolio-language") === "tr") locale = "tr";
+  if (localStorage.getItem("yma-language-choice") === "tr") locale = "tr";
 } catch {}
 const requestedLanguage = new URLSearchParams(location.search).get("lang");
 if (requestedLanguage === "tr" || requestedLanguage === "en") locale = requestedLanguage;
@@ -86,7 +86,7 @@ language.addEventListener("click", event => {
     history.replaceState(history.state, "", url);
   }
   try {
-    sessionStorage.setItem("portfolio-language", button.value);
+    localStorage.setItem("yma-language-choice", button.value);
   } catch {}
   document.dispatchEvent(new Event("portfolio:language"));
 });

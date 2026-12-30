@@ -60,7 +60,7 @@
     window.addEventListener('blur',release);
     return {angle,release};
   };
-  const grip=window.hatGesture(button,()=>visible&&!button.inert,request);
+  const grip=window.hatGesture(button,()=>visible&&!button.inert&&!!window.renderFarewell,request);
   const sequence = window.createOpening?.(point);
   function point(a,u=1) {
     const s=Math.sin(a), c=Math.cos(a);
@@ -216,17 +216,11 @@
       trace(p.line,!!p.closing,anchor);
     };
   }
-  function flatHat(){
-    const image=new Image(),ctx=canvas.getContext('2d');
-    image.onload=request;
-    image.src='assets/hat.webp';
-    return p=>{
-      if(image.naturalWidth)ctx.drawImage(image,0,0,canvas.width,canvas.height);
-      trace(p.line,false,()=>[.94,.54]);
-    };
+  function flatHat(p){
+    trace(p.line,false,()=>[.94,.54]);
   }
   function request() {
-    if (!frame && visible && render && !document.hidden) frame = requestAnimationFrame(tick);
+    if (!paused && !frame && visible && render && !document.hidden) frame = requestAnimationFrame(tick);
   }
   function tick(stamp) {
     frame = 0;
@@ -247,9 +241,14 @@
     const moving=Math.abs(pointerX-ry)+Math.abs(pointerY-rx)+Math.abs(scroll-displayScroll)>.001;
     if (!paused && moving && !shot?.idle && scroll<.88) request();
   }
-  reduced.addEventListener('change',()=>{paused=reduced.matches;request()});
+  reduced.addEventListener('change',()=>{
+    paused=reduced.matches;
+    if(paused)grip.release();
+    else if(!render)setup();
+    else onScroll();
+  });
   button.addEventListener('pointermove',event=>{
-    if(paused||event.pointerType!=='mouse'||event.buttons)return;
+    if(paused||!window.renderFarewell||event.pointerType!=='mouse'||event.buttons)return;
     if(!displaySize)return;
     pointerX=2*(event.clientX-innerWidth/2)/displaySize;
     pointerY=2*(event.clientY-innerHeight/2)/displaySize;request();
@@ -283,22 +282,38 @@
     }
   }
   new ResizeObserver(resize).observe(button);
+  let started=false;
   async function setup() {
+    if(started)return;
+    started=true;
     resize();
     const T = location.protocol === 'file:' ? null : await import('../vendor/three.min.js').catch(() => null);
-    const gl = T && canvas.getContext('webgl2', { alpha: true, antialias: true });
-    render = gl ? hat(T, gl) : flatHat();
-    if(gl){
-      window.renderFarewell=(target,t,x=0,y=0,box)=>{
-        render({closing:true,line:box,ax:.46-.28*t+x,ay:-1.32+1.36*t+y,az:-.23+.23*t,zoom:.84+.25*t,distance:15.6-1.45*t,light:t});
-        target.drawImage(canvas,0,0,target.canvas.width,target.canvas.height);
-      };
+    let draw3D;
+    try {
+      const gl = T && canvas.getContext('webgl2', { alpha: true, antialias: true });
+      if(gl)draw3D=hat(T,gl);
+    } catch(error) {
+      console.warn('Using the static hat because WebGL could not start.',error);
     }
-    if(!gl)window.traceFallback=box=>trace(box,true,()=>[.045,.58]);
+    function farewell(target,t,x=0,y=0,box){
+      draw3D({closing:true,line:box,ax:.46-.28*t+x,ay:-1.32+1.36*t+y,az:-.23+.23*t,zoom:.84+.25*t,distance:15.6-1.45*t,light:t});
+      target.drawImage(canvas,0,0,target.canvas.width,target.canvas.height);
+    }
+    function useRenderer(available){
+      render=available?draw3D:flatHat;
+      window.renderFarewell=available?farewell:null;
+      document.documentElement.classList.toggle('static-hat',!available);
+      if(!available)grip.release();
+      window.dispatchEvent(new Event('hatready'));
+      request();
+    }
+    window.traceFallback=box=>trace(box,true,()=>[.045,.58]);
+    if(draw3D){
+      canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();useRenderer(false)});
+      canvas.addEventListener('webglcontextrestored',()=>useRenderer(true));
+    }
     sequence?.connect(request);
-    window.dispatchEvent(new Event('hatready'));
-
-    request();
+    useRenderer(!!draw3D);
   }
-  setup();
+  if(!paused)setup();
 })();
