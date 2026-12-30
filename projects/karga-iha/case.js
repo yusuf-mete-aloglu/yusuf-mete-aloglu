@@ -19,5 +19,6 @@ buttons.addEventListener("click", event => {
     choice.setAttribute("aria-pressed", String(choice === button));
   }
 });
-systemMotion.addEventListener("change", updateMotion);
+if (systemMotion.addEventListener) systemMotion.addEventListener("change", updateMotion);
+else systemMotion.addListener(updateMotion);
 updateMotion();

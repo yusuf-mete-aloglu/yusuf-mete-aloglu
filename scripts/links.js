@@ -26,7 +26,7 @@ function revealLinkBubbles() {
     card.style.setProperty("--bubble-start-y", `${originY - icon.top - icon.height / 2}px`);
     card.style.setProperty("--bubble-delay", `${index * 48}ms`);
   });
-  const lastCard = cards.at(-1);
+  const lastCard = cards[cards.length - 1];
   lastCard.addEventListener("animationend", event => {
     if (event.animationName === "bubble-drop") list.classList.remove("reveal-on-load");
   });

@@ -210,7 +210,7 @@ function resize() {
   context.setTransform(ratio, 0, 0, ratio, 0, 0);
   // Match the background's cover scaling and its responsive horizontal crop.
   const positions = getComputedStyle(canvas.parentElement).backgroundPositionX.split(",");
-  const positionX = parseFloat(positions.at(-1)) / 100;
+  const positionX = parseFloat(positions[positions.length - 1]) / 100;
   perchScale = Math.max(width / backgroundSize.width, height / backgroundSize.height);
   perchOffsetX = (width - backgroundSize.width * perchScale) * positionX;
   perchOffsetY = (height - backgroundSize.height * perchScale) / 2;
@@ -527,6 +527,8 @@ function syncMotion() {
   }
 }
 
-new ResizeObserver(resize).observe(canvas);
-reducedMotion.addEventListener("change", syncMotion);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+else { resize(); window.addEventListener("resize", resize); }
+if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", syncMotion);
+else reducedMotion.addListener(syncMotion);
 syncMotion();

@@ -407,14 +407,17 @@ function prepareClosing(){
  else layout();
 }
 hat.onload=prepareClosing;
-reduced.addEventListener('change',()=>requestAnimationFrame(prepareClosing));
+const onMotionPreferenceChange = ()=>requestAnimationFrame(prepareClosing);
+if (reduced.addEventListener) reduced.addEventListener('change', onMotionPreferenceChange);
+else reduced.addListener(onMotionPreferenceChange);
 new IntersectionObserver(([e])=>{
  nearFooter=e.isIntersecting;
  if(!nearFooter||reduced.matches)return;
  if(layoutDirty)prepareClosing();
  else paint(progress);
 },{rootMargin:'700px'}).observe($('footer'));
-new ResizeObserver(prepareClosing).observe(end);
+if (window.ResizeObserver) new ResizeObserver(prepareClosing).observe(end);
+else window.addEventListener('resize', prepareClosing);
 document.fonts.ready.then(prepareClosing);
 window.addEventListener('pageshow',()=>ScrollTrigger.refresh());
 window.addEventListener('hatready',()=>{
@@ -490,13 +493,18 @@ function placeLogos(){
  const x=((offset+scrollPart)%cycle+cycle)%cycle;
  belt.style.translate=-x+'px 0';
 }
-new ResizeObserver(()=>{
+function measureMarks(){
  const width=marks.getBoundingClientRect().width;
  if(!width)return;
  if(cycle){offset*=width/cycle;scrollPart*=width/cycle}
  cycle=width;
  placeLogos();
-}).observe(marks);
+}
+if(window.ResizeObserver) new ResizeObserver(measureMarks).observe(marks);
+else {
+ measureMarks();
+ window.addEventListener('resize',measureMarks);
+}
 gsap.matchMedia().add('(prefers-reduced-motion:no-preference)',()=>{
  ScrollTrigger.create({trigger:band,start:'top bottom',end:'bottom top',onUpdate:self=>{
    scrollPart=self.progress*cycle*.69;
@@ -561,8 +569,10 @@ function measureZones(){
  zoneOffsets=zones.map(el=>el.getBoundingClientRect().top+scrollY);
  scheduleLanguage();
 }
-const sectionObserver=new ResizeObserver(measureZones);
-for(const el of zones)sectionObserver.observe(el);
+if(window.ResizeObserver){
+ const sectionObserver=new ResizeObserver(measureZones);
+ for(const el of zones)sectionObserver.observe(el);
+}
 ScrollTrigger.addEventListener('refresh',measureZones);
 let langFrame,hideTimer;
 measureZones();

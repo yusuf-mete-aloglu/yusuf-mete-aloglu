@@ -92,5 +92,7 @@
     if (!running) run(++generation);
   };
   window.addEventListener('popstate', cancel);
-  reduced.addEventListener('change', () => { if (reduced.matches) cancel(); });
+  const onMotionPreferenceChange = () => { if (reduced.matches) cancel(); };
+  if (reduced.addEventListener) reduced.addEventListener('change', onMotionPreferenceChange);
+  else reduced.addListener(onMotionPreferenceChange);
 })();

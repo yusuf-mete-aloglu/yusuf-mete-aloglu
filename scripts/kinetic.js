@@ -241,12 +241,14 @@
     const moving=Math.abs(pointerX-ry)+Math.abs(pointerY-rx)+Math.abs(scroll-displayScroll)>.001;
     if (!paused && moving && !shot?.idle && scroll<.88) request();
   }
-  reduced.addEventListener('change',()=>{
+  const onMotionPreferenceChange = ()=>{
     paused=reduced.matches;
     if(paused)grip.release();
     else if(!render)setup();
     else onScroll();
-  });
+  };
+  if (reduced.addEventListener) reduced.addEventListener('change', onMotionPreferenceChange);
+  else reduced.addListener(onMotionPreferenceChange);
   button.addEventListener('pointermove',event=>{
     if(paused||!window.renderFarewell||event.pointerType!=='mouse'||event.buttons)return;
     if(!displaySize)return;
@@ -281,7 +283,8 @@
       request();
     }
   }
-  new ResizeObserver(resize).observe(button);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(button);
+  else window.addEventListener('resize', resize);
   let started=false;
   async function setup() {
     if(started)return;

@@ -147,10 +147,12 @@ window.createOpening = function(point){
     last=-1;
     sample();update();wake();
   }
-  new ResizeObserver(measure).observe(hero);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(hero);
+  else window.addEventListener('resize', measure);
   new MutationObserver(sample).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.fonts.ready.then(measure);
-  reduced.addEventListener('change',measure);
+  if (reduced.addEventListener) reduced.addEventListener('change', measure);
+  else reduced.addListener(measure);
   window.addEventListener('scroll',()=>{if(run&&!frame&&(lastExit!==1||scrollY<=run+h))frame=requestAnimationFrame(update)},{passive:true});
   measure();
   return {surface,connect(fn){surface.sort((a,b)=>b[2]-a[2]);wake=fn},length:()=>run,draw(p){
