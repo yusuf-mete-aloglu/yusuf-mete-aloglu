@@ -25,14 +25,14 @@ const projects=[
  ['eduvoiy-home',['Where to start','İlk adım'],['Students can search for a university they already have in mind or explore countries by their estimated annual costs.','Öğrenciler akıllarındaki üniversiteyi arayabiliyor veya ülkeleri tahmini yıllık giderlere göre keşfedebiliyor.']],
  ['eduvoiy-budget',['One budget, several destinations','Tek bütçe, farklı ülkeler'],['Moving the budget slider changes which countries fall within reach. The chart shows the range of costs in each country before scholarships.','Öğrenciler yıllık bütçelerini değiştirdikçe karşılayabilecekleri ülkeler de değişiyor. Grafik, her ülke için burslar hesaba katılmadan önceki gider aralığını gösteriyor.']],
  ['eduvoiy-universities',['A university shortlist','Üniversite listesi'],['Each card pairs a campus photo with the location and estimated yearly cost. Students can save universities to revisit as they narrow down their choices.','Her kartta kampüs fotoğrafı, üniversitenin konumu ve tahmini yıllık giderler yer alıyor. Öğrenciler ilgilerini çeken üniversiteleri kaydedip daha sonra tekrar inceleyebiliyor.']]]},
- {slug:'portfolio',name:['Personal portfolio','Kişisel portfolyo'],tone:'#452a1c',cover:'portfolio-preview',
- url:'https://ymetealoglu.com/',tech:'HTML, CSS, JavaScript, Three.js, GSAP',
- role:['Interface design, 3D modelling and development','Arayüz tasarımı, 3B modelleme ve geliştirme'],
- intro:['A personal portfolio built around my signature and a leather hat I modelled in Three.js.','İmzam ve Three.js ile modellediğim deri şapka etrafında tasarladığım kişisel portfolyom.'],
+ {slug:'infellas',name:['Infellas','Infellas'],tone:'#1628a4',cover:'infellas-home-en',
+ url:'https://infellas.com/',role:['Co-founder','Kurucu ortak'],
+ intro:['A friend and I started Infellas for students with an idea and no team yet. They can draft a pitch, find funding opportunities and meet people who want to build with them.','Infellas’ı bir arkadaşımla birlikte kurduk. Bir fikri olan ama henüz ekibi olmayan öğrencilerden yola çıktık. Öğrenciler burada fikirlerini anlatan kısa bir sunum hazırlayabilir, destek programlarını inceleyebilir ve birlikte çalışacakları kişilerle tanışabilir.'],
  scenes:[
- ['portfolio-preview',['An opening in ink','Mürekkeple açılış'],['The last pen stroke settles above my name. As the page moves, the lettering breaks into points that trace the hat.','İmzanın son çizgisi ismimin üzerine yerleşiyor. Kaydırdıkça harfler şapkanın yüzeyine dağılan noktalara dönüşüyor.']],
- ['hat',['A crease in leather','Derinin kıvrımı'],['I shaped the crown and brim with curves, then lit the grain of the leather from behind.','Şapkanın tepesini ve kenarını eğrilerle şekillendirdim. Derinin dokusunu arkadan gelen ışıkla belirginleştirdim.']],
- ['portfolio-closing',['From leather to lettering','Deriden harflere'],['I sampled points on the hat and paired them with the letters of the closing line. The points retrace their paths when you scroll back.','Şapkanın yüzeyinden seçtiğim noktaları kapanış cümlesindeki harflerle eşleştirdim. Geri kaydırınca her nokta aynı yolu tersine izliyor.']]]}
+ ['infellas-home-en',['What if it works?','Ya olursa?'],['We open with a question that comes up early in any project. From there, students can explore opportunities or introduce their own startup.','Ana sayfayı bir projeye başlarken aklımıza gelen o soruyla açtık. Öğrenciler buradan fırsatları keşfedebilir veya kendi girişimlerini tanıtabilir.']],
+ ['infellas-studio-en',['A first pitch in five answers','Beş yanıtla ilk sunum'],['Idea Studio turns five short answers into a pitch as you type. In this example, a student proposes a way to find an open workbench on campus.','Fikir Atölyesi’nde öğrenciler beş soruyu yanıtlarken sunum taslağı da şekilleniyor. Bu örnekte bir öğrenci, kampüs atölyesinde boş çalışma tezgâhı bulmayı kolaylaştıran bir fikir anlatıyor.']],
+ ['infellas-opportunities-en',['Finding the right support','Uygun desteği bulmak'],['A team looking for a grant can skip straight to funding, then narrow the list by project stage, city and application deadline.','Hibe arayan bir ekip doğrudan destek programlarına geçip listeyi projenin aşamasına, şehre ve son başvuru tarihine göre daraltabiliyor.']],
+ ['infellas-team-en',['Who’s missing from the team?','Ekipte kime ihtiyaç var?'],['Founders can describe the role, the skills they need and how the team works. A student can see whether the team needs a co-founder or a teammate and whether they can join remotely.','Kurucular aradıkları kişiyi, gereken becerileri ve çalışma düzenini tarif edebiliyor. Öğrenciler de ekibin bir kurucu ortak mı yoksa ekip arkadaşı mı aradığını ve uzaktan katılıp katılamayacaklarını görebiliyor.']]]}
 ];
 const main=$('main'), reader=$('#reader'), reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let lang='en';
@@ -51,7 +51,7 @@ const art={
  eduvoiy:'<span class="edu-brand"><img src="assets/eduvoiy-logo.webp" alt="">Eduvoiy</span>',
  karga:'<img src="assets/karga-acik.webp" alt="">',
  functional:'<img src="assets/functional.svg?v=121" alt="Functional">',
- portfolio:'<svg viewBox="0 0 360 148"><use href="#signature-traces"/></svg>'
+ infellas:'<img src="assets/infellas-logo.svg" width="124" height="32" alt="">'
 };
 function cover(p){
  return `<div class="cover ${p.slug}" aria-hidden="true">${art[p.slug]||pic(p.cover,p.name)}</div>`;

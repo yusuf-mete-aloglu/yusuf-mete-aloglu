@@ -123,6 +123,8 @@ nav{font-size:14px;gap:4vw}
 #projects{padding-top:7svh;--fade-start:calc(100% - clamp(48px,13svh,128px));--fade-soft:calc(100% - clamp(32px,8svh,78px));--fade-mid:calc(100% - clamp(16px,4svh,40px));background:linear-gradient(to bottom,var(--paper) 0 var(--fade-start),color-mix(in srgb,var(--paper) 88%,#25160e) var(--fade-soft),color-mix(in srgb,var(--paper) 54%,#25160e) var(--fade-mid),color-mix(in srgb,#25160e calc(var(--wash,1)*100%),var(--paper)) 100%)}
 #projects .stroke{height:clamp(290px,29vw,520px);min-height:240px;margin-top:3vh}
 .work-grid{gap:clamp(46px,6vw,108px);align-items:start}
+.cover.infellas{background:radial-gradient(ellipse at 50% 0%,#2a42cd,var(--tone) 64%,#101e79)}
+.cover.infellas img{width:clamp(190px,32%,460px);max-width:65%;height:auto}
 .cover.eduvoiy{background:linear-gradient(158deg,#f6faff,#dceaff 50%,#a5c3ed);color:#11294b}
 .edu-brand{display:flex;align-items:center;gap:2cqw;font:650 12cqw/1 Gabarito,sans-serif;letter-spacing:-.055em}
 .cover.eduvoiy .edu-brand img,#reader>.cover.eduvoiy .edu-brand img{width:15cqw;height:auto}
@@ -232,6 +234,7 @@ header.wrap{position:absolute;z-index:7;inset:16px 0 auto;width:fit-content;tran
 .marks img{height:auto;object-fit:contain;pointer-events:none}
 .marks .monogram{translate:0 -16%;rotate:-4deg;color:#f2e2c9}
 .marks>img:nth-of-type(-n+2){width:clamp(94px,9vw,150px);border-radius:17%}
+.marks .infellas{width:clamp(84px,8.35vw,130px);translate:0 -10%}
 .marks .eduvoiy{width:clamp(94px,9vw,150px);border-radius:16%;translate:0 8%;background:#0f1530}
 .marks>img:nth-of-type(1){translate:0 18%;rotate:2deg;background:white}
 .marks img:nth-of-type(2){translate:0 -19%;rotate:-3deg;background:black}
